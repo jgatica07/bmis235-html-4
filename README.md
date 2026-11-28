@@ -10,7 +10,7 @@ Path 2 · Full build. I picked it because, honestly, I didn't have a great time 
 
 ## By hand vs by AI
 
-**I made:** My HTML-3 roommates site (`home.html`, `Adrian.html`, `Anselmo.html`, `Me.html`). I chose Path 2 and decided what the tool should include: every tool listed in the assignment (Listen, See, Story, Practice). I asked for the changes from my classmate's feedback, and I connected the GitHub repo to Cloudflare and set up the learngithub.com domain myself.
+**I made:** My HTML-3 roommates site (`home.html`, `Adrian.html`, `Anselmo.html`, `Me.html`). I chose Path 2 and decided what the tool should include: every tool listed in the assignment (Listen, See, Story, Practice). I asked for the changes from my classmate's feedback, and I connected the GitHub repo to Cloudflare and set up the https://bmis235-html-4.louiegatica07.workers.dev/ site myself.
 
 **AI made:** Claude Code built the learning tool: all of its code (`index.html`, `learn.css`, `learn.js`), the lessons, stories and quiz questions, the redesign after my classmate's feedback, and the pull requests on GitHub. It also tested the tool in an automated browser and reviewed the lesson text for accuracy.
 
