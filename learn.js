@@ -132,7 +132,7 @@ var CONCEPTS = {
       'Using <a href> or <style src> instead of <link>.',
       'A missing semicolon or closing } in the CSS, which breaks the rules after it.'
     ],
-    code: '/* styles.css */\nbody    { background-color: #9c1618; color: #FFFFFF; }\nnav     { background-color: #545454; }\nh1      { text-align: center; font-size: 40px; }\nnav img { height: 50px; }',
+    code: '/* styles.css */\nbody    { background-color: #1e3a8a; color: #FFFFFF; }\nnav     { background-color: #3b82f6; }\nh1      { text-align: center; font-size: 40px; }\nnav img { height: 50px; }',
     connects: 'When two rules in the stylesheet disagree, the cascade decides which one wins.',
     see: 'see-sheet', practice: 'practice-line'
   },
@@ -194,7 +194,7 @@ var STORIES = {
       '{page} was putting on a show. The audience would see whatever was on the stage, the `<body>`. Behind the curtain was backstage, the `<head>`, where the crew kept everything the show needed but nobody should see.',
       'On opening night, {page} wrote the show\'s name, "Get to know Me", backstage in a `<title>`, then waited for it to appear on stage. It never did. Instead it showed up in the browser tab, small and neat.',
       '"That\'s where titles go," said {browser}, the stage manager. "The tab, bookmarks, search results. If you want a big headline on stage, put an `<h1>` in the body."',
-      'Then {css}, the costume designer, knocked on the stage door. "I can\'t dress anyone until you tell me where my wardrobe is." {page} wrote the address on the backstage board: `<link rel="stylesheet" href="styles.css">`. The whole cast walked out in Gonzaga red.',
+      'Then {css}, the costume designer, knocked on the stage door. "I can\'t dress anyone until you tell me where my wardrobe is." {page} wrote the address on the backstage board: `<link rel="stylesheet" href="styles.css">`. The whole cast walked out in Gonzaga blue.',
       '"One more thing," said {browser}, pointing at a small sign: `<meta charset="utf-8">`. "That\'s so I read your letters right: accents, symbols, the dot in your footer. The audience never sees it, but they\'d notice if it were missing."',
       'By closing night, {page} had a note taped to the mirror: backstage (head) is information about the show. Onstage (body) is the show itself.'
     ],
@@ -232,7 +232,7 @@ var STORIES = {
       '{link} never carried a map. {link} only ever got directions, and the directions always started from the folder where the current page lived.',
       'On `index.html`, in the main site folder, {page} said "`img/Me.png`". Easy: {link} walked into the img room and picked up Me.png.',
       'Then {page} moved into a smaller room, the notes folder, to write `week1.html`, and used the same directions as before: "`styles.css`". {link} looked around the notes room. A desk, week1.html, and nothing else. "There\'s no styles.css in here." The page came out plain black and white.',
-      '"You moved," {browser} explained. "The stylesheet is out in the main folder. Step out first." So {page} wrote `../styles.css`. The `../` meant "go out one door, up into the parent folder." {link} stepped out, found styles.css right there, and the red came back.',
+      '"You moved," {browser} explained. "The stylesheet is out in the main folder. Step out first." So {page} wrote `../styles.css`. The `../` meant "go out one door, up into the parent folder." {link} stepped out, found styles.css right there, and the color came back.',
       'One day {page} pasted directions straight off a laptop: `C:\\Users\\you\\Desktop\\Me.png`. On the laptop, it worked. On the live site, {link} stared at it. "That\'s a room in your house. I\'m on a server across the country. I can\'t get in there." Every visitor saw a broken-image icon.',
       '"Also," {link} added, "web directions use forward slashes. Those backslashes are a Windows habit."'
     ],
@@ -248,9 +248,9 @@ var STORIES = {
     title: 'One Wardrobe, Four Rooms',
     cast: ['css', 'browser', 'page'],
     paras: [
-      '{css} was the only designer in the building and kept a single wardrobe: `styles.css`. In it hung the house style: a Gonzaga-red background, white text, a gray menu bar, centered headings.',
+      '{css} was the only designer in the building and kept a single wardrobe: `styles.css`. In it hung the house style: a navy-blue background, white text, a bright blue menu bar, centered headings.',
       'Four pages lived in the building: index, Adrian, Anselmo and Me. Every page that wanted the house style kept a subscription card in its head: `<link rel="stylesheet" href="styles.css">`.',
-      'One morning {css} decided the red should be a little darker. One change, in one file. By the time {browser} opened the doors, all four pages were wearing the new red. Nobody touched a single page.',
+      'One morning {css} decided the blue should be a little darker. One change, in one file. By the time {browser} opened the doors, all four pages were wearing the new blue. Nobody touched a single page.',
       'Except the Anselmo page, which showed up in plain black text on white, in a font straight out of 1995. {browser} checked its head. The card said `href="style.css"`, with no s. "There\'s no wardrobe by that name," said {browser}, "so you get my default clothes."',
       'Anselmo\'s page added the missing s and instantly matched the others.',
       '{page} asked why not just write the colors on every page. {css} laughed. "Then a color change means editing every page, and you\'ll miss one. The content lives in the HTML. The look lives with me. One file, every page."'
@@ -260,7 +260,7 @@ var STORIES = {
       ['browser', 'the browser, which uses its plain defaults when it can\'t find the stylesheet'],
       ['page', 'any HTML page; the <link> line in its head is the subscription card']
     ],
-    code: '<!-- in the <head> of all four pages -->\n<link rel="stylesheet" href="styles.css">\n\n/* styles.css */\nbody { background-color: #9c1618; color: #FFFFFF; }',
+    code: '<!-- in the <head> of all four pages -->\n<link rel="stylesheet" href="styles.css">\n\n/* styles.css */\nbody { background-color: #1e3a8a; color: #FFFFFF; }',
     moral: 'One external stylesheet styles every page that links to it. The link line goes in the head: rel="stylesheet" says what it is, href says where it is. A page with a missing or misspelled link line falls back to plain browser defaults.'
   },
   cascade: {
@@ -710,10 +710,10 @@ function setConcept(id, raw) {
   if (id) {
     var c = CONCEPTS[id];
     status.innerHTML = raw && normalize(raw) !== normalize(c.name)
-      ? 'Matched “' + esc(raw) + '” to <strong>' + esc(c.name) + '</strong>.'
-      : 'Studying <strong>' + esc(c.name) + '</strong>.';
+      ? 'Showing <strong>' + esc(c.name) + '</strong> for “' + esc(raw) + '”.'
+      : '';
   } else {
-    status.innerHTML = '“' + esc(raw) + '” isn\'t one of the six built-in concepts, so Listen builds a general prompt for it. Story and Practice need one of the chips above.';
+    status.innerHTML = 'No built-in lesson for “' + esc(raw) + '” yet. <strong>Listen</strong> still works; for the rest, pick a topic above.';
   }
   renderListen();
   renderStory();
@@ -725,10 +725,9 @@ function setConcept(id, raw) {
 function markRecommended() {
   var c = current.id && CONCEPTS[current.id];
   $$('.subtab').forEach(function (t) {
-    var r = t.querySelector('.rec');
-    if (r) r.remove();
+    $$('.rec, .sr-only', t).forEach(function (r) { r.remove(); });
     if (c && (c.see === t.getAttribute('data-sub') || c.practice === t.getAttribute('data-sub'))) {
-      t.insertAdjacentHTML('beforeend', '<span class="rec">for ' + esc(c.short) + '</span>');
+      t.insertAdjacentHTML('beforeend', '<span class="rec" title="Suggested for ' + esc(c.short) + '"></span><span class="sr-only">(suggested)</span>');
     }
   });
 }
@@ -852,29 +851,34 @@ function setupListen() {
   $$('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
       var ta = $('#' + b.getAttribute('data-copy'));
+      var label = b.getAttribute('data-label') || b.textContent;
+      b.setAttribute('data-label', label);
       var done = function () {
-        b.textContent = 'Copied ✓';
+        b.textContent = 'Copied ✓ Now paste it';
         b.classList.add('copied');
-        setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('copied'); }, 1600);
+        setTimeout(function () { b.textContent = label; b.classList.remove('copied'); }, 2200);
+      };
+      var fallback = function () {
+        var d = ta.closest('details');
+        if (d) d.open = true;
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { /* the text is selected, so the visitor can copy it */ }
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); document.execCommand('copy'); done(); });
-      } else { ta.select(); document.execCommand('copy'); done(); }
+        navigator.clipboard.writeText(ta.value).then(done, fallback);
+      } else fallback();
     });
   });
 }
 
 /* =================== SEE: a link finds a file =================== */
 var PATH_PRESETS = [
-  { from: 'index.html', href: 'img/Me.png', tag: 'works' },
-  { from: 'index.html', href: 'Adrian.html', tag: 'works' },
-  { from: 'notes/week1.html', href: '../styles.css', tag: 'works' },
-  { from: 'notes/week1.html', href: 'styles.css', tag: 'breaks' },
-  { from: 'index.html', href: 'images/Me.png', tag: 'breaks' },
-  { from: 'index.html', href: 'me.html', tag: 'breaks' },
-  { from: 'index.html', href: 'C:\\Users\\you\\Desktop\\Me.png', tag: 'breaks' },
-  { from: 'index.html', href: 'www.gonzaga.edu', tag: 'breaks' },
-  { from: 'notes/week1.html', href: '../img/Adrian.png', tag: 'works' }
+  { from: 'index.html', href: 'img/Me.png', ok: true },
+  { from: 'index.html', href: 'me.html', ok: false },
+  { from: 'index.html', href: 'images/Me.png', ok: false },
+  { from: 'notes/week1.html', href: '../styles.css', ok: true },
+  { from: 'notes/week1.html', href: 'styles.css', ok: false },
+  { from: 'index.html', href: 'C:\\Users\\you\\Desktop\\Me.png', ok: false }
 ];
 var PAGES_IN_SITE = ['index.html', 'Adrian.html', 'Anselmo.html', 'Me.html', 'notes/week1.html'];
 var pathRun = 0;
@@ -882,11 +886,12 @@ var pathRun = 0;
 function setupPath() {
   $('#pathFrom').innerHTML = PAGES_IN_SITE.map(function (p) { return '<option>' + esc(p) + '</option>'; }).join('');
   $('#pathPresets').innerHTML = PATH_PRESETS.map(function (p, i) {
-    return '<button type="button" class="chip" data-i="' + i + '">' + esc(p.href) + '<span class="tag">' + (p.from !== 'index.html' ? 'from notes/ · ' : '') + p.tag + '</span></button>';
+    return '<button type="button" class="chip" aria-pressed="false" data-i="' + i + '">' + esc(p.href) + '<span class="tag ' + (p.ok ? 'ok">✓ works' : 'no">✗ breaks') + '</span></button>';
   }).join('');
   $('#pathPresets').addEventListener('click', function (e) {
     var b = e.target.closest('.chip');
     if (!b) return;
+    $$('#pathPresets .chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
     var p = PATH_PRESETS[+b.getAttribute('data-i')];
     $('#pathFrom').value = p.from;
     $('#pathHref').value = p.href;
@@ -906,7 +911,7 @@ function updatePathCode() {
 }
 function resetPathStage() {
   renderTree(SITE, $('#pathTree'), { notes: NOTES, from: $('#pathFrom').value, traveler: true });
-  $('#pathSteps').innerHTML = '<li>Pick a path above (or type your own) and press <strong>Follow the path</strong>.</li>';
+  $('#pathSteps').innerHTML = '<li>Click one of the examples above to start.</li>';
   $('#pathResult').hidden = true;
   updatePathCode();
 }
@@ -967,8 +972,8 @@ function setupSheet() {
   $('#minis').innerHTML = SHEET_PAGES.map(function (p, i) {
     return '<div class="mini" data-i="' + i + '">' +
       '<div class="mini-name">' + esc(p.file) + '</div>' +
-      '<label class="mini-toggle"><input type="checkbox" checked data-link="' + i + '"><code>&lt;link rel="stylesheet" href="styles.css"&gt;</code></label>' +
-      (p.extra ? '<label class="mini-extra"><input type="checkbox" data-gold="' + i + '"><span>also add <code>&lt;style&gt;h1 { color: gold; }&lt;/style&gt;</code> after it</span></label>' : '') +
+      '<label class="mini-toggle" title="&lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;"><input type="checkbox" checked data-link="' + i + '">Linked to styles.css</label>' +
+      (p.extra ? '<label class="mini-extra" title="&lt;style&gt;h1 { color: gold; }&lt;/style&gt;"><input type="checkbox" data-gold="' + i + '">Extra rule: gold heading</label>' : '') +
       '<div class="mini-page styled" id="mini' + i + '"><div class="mini-nav"><span>Home</span><span>Adrian</span><span>Anselmo</span><span>Me</span></div>' +
       '<div class="mini-h1">' + esc(p.h1) + '</div><div class="mini-p">Three roommates, one apartment.</div></div></div>';
   }).join('');
@@ -984,13 +989,13 @@ function setupSheet() {
       applyVars(page);
       flash(page);
       drawSheetLines();
-      countLinked(e.target.checked ? SHEET_PAGES[link].file + ' is linked again, so it wears the house style.' : SHEET_PAGES[link].file + ' lost its link line, so the browser falls back to its plain defaults.');
+      countLinked(e.target.checked ? SHEET_PAGES[link].file + ' is linked again, so it matches the others.' : 'Without its <link> line, ' + SHEET_PAGES[link].file + ' can\'t find styles.css, so the browser shows its plain default look.');
     }
     if (gold !== null) {
       var pg = $('#mini' + gold);
       pg.classList.toggle('gold', e.target.checked);
       flash(pg);
-      countLinked(e.target.checked ? 'The <style> block comes after the <link> line, so on Me.html its h1 rule wins (the cascade). The other three pages don\'t have it.' : 'The extra <style> block is gone. Me.html matches the rest again.');
+      countLinked(e.target.checked ? 'Me.html now has its own extra rule, h1 { color: gold; }. It comes after styles.css, so it wins, but only on this one page.' : 'The extra rule is gone. Me.html matches the rest again.');
     }
   });
   window.addEventListener('resize', drawSheetLines);
@@ -1069,7 +1074,7 @@ function drawSheetLines() {
 /* =================== SEE: the cascade =================== */
 var CASCADE = [
   { say: 'No CSS yet. The browser uses its own defaults: black text on white and a big bold heading. Press <strong>Next rule</strong> to start adding CSS.' },
-  { rule: { src: 'styles.css · line 1', sel: 'body', spec: 1, order: 1, color: '#ffffff', bg: '#9c1618', text: 'body { color: white; background: #9c1618; }' },
+  { rule: { src: 'styles.css · line 1', sel: 'body', spec: 1, order: 1, color: '#ffffff', bg: '#1e3a8a', text: 'body { color: white; background: #1e3a8a; }' },
     say: '<code>body</code> sets the color to white. The h1 and the p have no color rule of their own, so they <strong>inherit</strong> white from their parent, body.' },
   { rule: { src: 'styles.css · line 8', sel: 'h1', spec: 1, order: 8, color: '#b9b9b9', text: 'h1 { color: gray; }' },
     say: 'A rule aimed <strong>directly</strong> at h1 beats an inherited color. The h1 turns gray. The p still inherits white from body.' },
@@ -1117,7 +1122,7 @@ function renderCascade() {
   $('#cascadeHtml').textContent = '<body>\n  <h1 class="title"' + (inline ? ' style="color: lightgreen"' : '') + '>Our Home</h1>\n  <p>Three roommates, one apartment.</p>\n</body>';
   var page = $('#cascadePage');
   page.style.background = bg;
-  page.style.fontFamily = body ? "'Trebuchet MS', sans-serif" : '';
+  page.style.fontFamily = body ? 'system-ui, sans-serif' : '';
   $('#cpH1').style.color = h1Color;
   $('#cpP').style.color = pColor;
   var h = $('#cpH1'); h.classList.remove('bump'); void h.offsetWidth; h.classList.add('bump');
@@ -1153,15 +1158,15 @@ function renderStory() {
   var st = STORIES[current.id], names = castNames();
   out.innerHTML =
     '<h3>' + esc(st.title) + '</h3>' +
-    '<p class="kicker">A story about <strong>' + esc(CONCEPTS[current.id].name) + '</strong> · starring ' +
+    '<p class="kicker">Starring ' +
       st.cast.map(function (k) { return '<span class="cast-name cast-' + k + '">' + esc(names[k]) + '</span> (' + ROLES[k].label + ')'; }).join(', ') + '</p>' +
     st.paras.map(function (p) { return '<p>' + fillNames(rich(p), names, true) + '</p>'; }).join('') +
+    '<div class="moral"><strong>The lesson</strong>' + esc(st.moral) + '</div>' +
     '<div class="story-actions"><button type="button" class="btn" id="storyRead">🔊 Read it to me</button>' +
-    '<button type="button" class="btn" id="storyQuiz">Quiz me on this ▶</button></div>' +
-    '<div class="reveal"><h4>What really happened</h4><ul>' +
+    '<button type="button" class="btn primary" id="storyQuiz">Quiz me on this ▶</button></div>' +
+    '<details class="more inline"><summary>Who is who, and the real code</summary><h4>Who is who</h4><ul>' +
       st.reveal.map(function (r) { return '<li><span class="cast-name cast-' + r[0] + '">' + esc(names[r[0]]) + '</span> is ' + esc(r[1]) + '.</li>'; }).join('') +
-    '</ul><h4>The code behind the story</h4><pre>' + esc(st.code) + '</pre>' +
-    '<div class="moral">The rule: ' + esc(st.moral) + '</div></div>';
+    '</ul><h4>The code behind the story</h4><pre>' + esc(st.code) + '</pre></details>';
   var read = $('#storyRead');
   if (!('speechSynthesis' in window)) read.hidden = true;
   read.addEventListener('click', function () {
@@ -1204,9 +1209,9 @@ function setupStory() {
 /* =================== PRACTICE: progress line =================== */
 function renderProgress() {
   var best = saved.quizBest.all;
-  $('#progressLine').textContent = 'Saved in this browser · Debugger ' + saved.debugDone.length + '/' + LEVELS.length +
-    ' · Link line ' + saved.lineDone.length + '/' + LINE_ROUNDS.length +
-    (best ? ' · Best full quiz ' + best : '');
+  $('#progressLine').textContent = 'Your progress: menu levels ' + saved.debugDone.length + ' of ' + LEVELS.length +
+    ' · stylesheet rounds ' + saved.lineDone.length + ' of ' + LINE_ROUNDS.length +
+    (best ? ' · best quiz ' + best : '') + '. Saved in this browser.';
   renderPills('#debugPills', LEVELS.length, saved.debugDone, debugLevel, loadLevel);
   renderPills('#linePills', LINE_ROUNDS.length, saved.lineDone, lineRound, loadRound);
 }
@@ -1228,7 +1233,6 @@ function setupQuiz() {
     return '<option value="' + id + '">' + esc(CONCEPTS[id].name) + '</option>';
   }).join('');
   $('#quizFilter').addEventListener('change', startQuiz);
-  $('#quizRestart').addEventListener('click', startQuiz);
 }
 function startQuiz() {
   var f = $('#quizFilter').value;
@@ -1261,6 +1265,7 @@ function renderQuestion() {
   var q = s.qs[s.i];
   var opts = shuffle(q.o.map(function (o, k) { return { text: o, right: k === 0 }; }));
   body.innerHTML = '<p class="q-count">Question ' + (s.i + 1) + ' of ' + s.qs.length + ' · ' + esc(CONCEPTS[q.c].short) + '</p>' +
+    '<div class="q-bar" aria-hidden="true"><span style="width:' + Math.round(s.i / s.qs.length * 100) + '%"></span></div>' +
     '<p class="q-text">' + rich(q.q) + '</p><div class="opts">' +
     opts.map(function (o, k) { return '<button type="button" class="opt" data-k="' + k + '">' + rich(o.text) + '</button>'; }).join('') +
     '</div><div id="quizExplain"></div>';
@@ -1332,7 +1337,7 @@ function loadLevel(i) {
   $('#debugFile').textContent = lv.file;
   $('#debugCode').value = lv.code;
   $('#debugHintText').textContent = '';
-  $('#debugClick').textContent = 'Tap a menu button to see where it goes.';
+  $('#debugClick').textContent = 'Click a menu button to see where it goes.';
   renderTree(SITE, $('#debugTree'), { notes: NOTES, from: lv.file });
   checkMenu();
   renderProgress();
