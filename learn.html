@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<!--
+  Author: Louie Gatica
+  Course: BMIS 235 - HTML-4
+  HTML Study Lab: a learning tool for the HTML-1 to HTML-3 concepts
+  (tags, head vs body, links, paths, the stylesheet, the cascade).
+  This page has its own stylesheet (learn.css) and script (learn.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Louie Gatica">
+<title>HTML Study Lab</title>
+<link rel="stylesheet" href="learn.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; Back to the site</a>
+    <h1>HTML Study Lab</h1>
+    <p class="lede">Pick a concept from HTML-1 to HTML-3, then learn it the way that works for you: <strong>listen</strong> to it, <strong>see</strong> it move, read it as a <strong>story</strong>, or <strong>practice</strong> it.</p>
+
+    <form class="concept-bar" id="conceptForm" autocomplete="off">
+      <label for="conceptInput">What are you learning?</label>
+      <div class="concept-row">
+        <input id="conceptInput" list="conceptList" placeholder="Try: relative paths, head vs body, the cascade…">
+        <button type="submit" class="btn primary">Go</button>
+      </div>
+      <datalist id="conceptList"></datalist>
+      <div class="chips" id="conceptChips"></div>
+      <p class="concept-status" id="conceptStatus" aria-live="polite"></p>
+    </form>
+
+    <nav class="modes" role="tablist" aria-label="Ways to learn">
+      <button role="tab" class="mode-tab" data-mode="listen" id="tab-listen" aria-controls="listen"><span class="mode-icon" aria-hidden="true">🎧</span>Listen</button>
+      <button role="tab" class="mode-tab" data-mode="see" id="tab-see" aria-controls="see"><span class="mode-icon" aria-hidden="true">👀</span>See</button>
+      <button role="tab" class="mode-tab" data-mode="story" id="tab-story" aria-controls="story"><span class="mode-icon" aria-hidden="true">📖</span>Story</button>
+      <button role="tab" class="mode-tab" data-mode="practice" id="tab-practice" aria-controls="practice"><span class="mode-icon" aria-hidden="true">🛠️</span>Practice</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== LISTEN ===================== -->
+  <section id="listen" class="mode" role="tabpanel" aria-labelledby="tab-listen">
+    <div class="section-head">
+      <h2>Listen: a NotebookLM audio explainer</h2>
+      <p>You get two ready-to-paste blocks: study notes for NotebookLM to read, and instructions for its hosts. Generate it once and listen on your phone.</p>
+    </div>
+
+    <div class="card options">
+      <div class="field">
+        <label for="listenLevel">I am…</label>
+        <select id="listenLevel">
+          <option value="new">Brand new to this</option>
+          <option value="some" selected>Did the assignment, want it to click</option>
+          <option value="review">Reviewing before a quiz</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="listenAngle">Explain it through…</label>
+        <select id="listenAngle">
+          <option value="analogy" selected>Analogies and everyday examples</option>
+          <option value="mistakes">Common mistakes and how to fix them</option>
+          <option value="code">A line-by-line code walkthrough</option>
+        </select>
+      </div>
+      <label class="check"><input type="checkbox" id="listenQuiz" checked> End with 3 check-yourself questions</label>
+    </div>
+
+    <ol class="steps">
+      <li>Open <a href="https://notebooklm.google.com" target="_blank" rel="noopener">notebooklm.google.com</a> and create a new notebook.</li>
+      <li>Click <strong>Add source</strong>, then <strong>Copied text</strong>, and paste <strong>Block 1</strong>.</li>
+      <li>In the Studio panel, click the pencil next to <strong>Audio Overview</strong> (Customize). Paste <strong>Block 2</strong> into the focus box. Choose <strong>Shorter</strong> for a quick commute-sized episode.</li>
+      <li>Click <strong>Generate</strong>. Use the <strong>See</strong> or <strong>Practice</strong> tab while it cooks.</li>
+    </ol>
+
+    <div class="prompt-grid">
+      <div class="card prompt-card">
+        <div class="prompt-head">
+          <h3>Block 1 · Source notes</h3>
+          <button type="button" class="btn" data-copy="listenNotes">Copy</button>
+        </div>
+        <textarea id="listenNotes" readonly rows="16" aria-label="Source notes for NotebookLM"></textarea>
+      </div>
+      <div class="card prompt-card">
+        <div class="prompt-head">
+          <h3>Block 2 · Audio Overview focus</h3>
+          <button type="button" class="btn" data-copy="listenPrompt">Copy</button>
+        </div>
+        <textarea id="listenPrompt" readonly rows="16" aria-label="Customize instructions for the Audio Overview"></textarea>
+      </div>
+    </div>
+    <p class="fineprint" id="listenTip"></p>
+  </section>
+
+  <!-- ===================== SEE ===================== -->
+  <section id="see" class="mode" role="tabpanel" aria-labelledby="tab-see" hidden>
+    <div class="section-head">
+      <h2>See it happen</h2>
+      <p>Watch what the browser does with your code.</p>
+    </div>
+    <div class="subtabs" role="tablist" aria-label="Animations">
+      <button role="tab" class="subtab" data-sub="see-path">A link finds a file</button>
+      <button role="tab" class="subtab" data-sub="see-sheet">One stylesheet, four pages</button>
+      <button role="tab" class="subtab" data-sub="see-cascade">The cascade: who wins?</button>
+    </div>
+
+    <!-- A link finds a file -->
+    <div class="subpanel" id="see-path" hidden>
+      <div class="card">
+        <div class="path-controls">
+          <div class="field">
+            <label for="pathFrom">The code is on this page</label>
+            <select id="pathFrom"></select>
+          </div>
+          <div class="field grow">
+            <label for="pathHref">href or src</label>
+            <input id="pathHref" value="img/Me.png" spellcheck="false" autocapitalize="off">
+          </div>
+          <button type="button" class="btn primary" id="pathGo">Follow the path ▶</button>
+        </div>
+        <div class="chips small" id="pathPresets" aria-label="Try one of these"></div>
+        <p class="code-line"><code id="pathCode"></code></p>
+      </div>
+      <div class="path-stage">
+        <div class="card tree-card">
+          <h3>Your site folder</h3>
+          <div class="tree-wrap" id="pathTree"></div>
+        </div>
+        <div class="card">
+          <h3>What the browser does</h3>
+          <ol class="narration" id="pathSteps" aria-live="polite"></ol>
+          <div class="result" id="pathResult" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- One stylesheet, four pages -->
+    <div class="subpanel" id="see-sheet" hidden>
+      <p class="hint-line">Change a rule in <code>styles.css</code> and watch it travel down every <code>&lt;link&gt;</code> line. Untick a page's link line to see what happens without it.</p>
+      <div class="sheet-stage" id="sheetStage">
+        <svg class="sheet-lines" id="sheetLines" aria-hidden="true"></svg>
+        <div class="css-card" id="cssCard">
+          <div class="file-tab">styles.css</div>
+<pre class="css-code"><span class="sel">body</span> {
+  background-color: <input type="color" id="sBg" value="#9c1618" aria-label="body background color">;
+  color: <input type="color" id="sInk" value="#ffffff" aria-label="body text color">;
+  font-family: <select id="sFont" aria-label="body font">
+    <option value="'Trebuchet MS', sans-serif">'Trebuchet MS'</option>
+    <option value="Georgia, serif">Georgia</option>
+    <option value="'Courier New', monospace">'Courier New'</option>
+    <option value="system-ui, sans-serif">system-ui</option>
+  </select>;
+}
+<span class="sel">nav</span> { background-color: <input type="color" id="sNav" value="#545454" aria-label="nav background color">; }
+<span class="sel">h1</span>  { text-align: <select id="sAlign" aria-label="h1 alignment"><option>center</option><option>left</option><option>right</option></select>; }</pre>
+        </div>
+        <div class="minis" id="minis"></div>
+      </div>
+      <p class="sheet-count" id="sheetCount" aria-live="polite"></p>
+    </div>
+
+    <!-- Cascade -->
+    <div class="subpanel" id="see-cascade" hidden>
+      <div class="cascade-stage">
+        <div class="card">
+          <h3>Rules that reach the <code>&lt;h1&gt;</code></h3>
+          <ol class="rules" id="cascadeRules"></ol>
+        </div>
+        <div class="card">
+          <h3>The page</h3>
+<pre class="html-snippet" id="cascadeHtml"></pre>
+          <div class="cascade-page" id="cascadePage">
+            <div class="cp-h1" id="cpH1">Our Home</div>
+            <div class="cp-p" id="cpP">Three roommates, one apartment.</div>
+          </div>
+          <p class="narrate" id="cascadeSay" aria-live="polite"></p>
+          <div class="btn-row">
+            <button type="button" class="btn" id="cascadeBack">◀ Back</button>
+            <button type="button" class="btn primary" id="cascadeNext">Next rule ▶</button>
+            <button type="button" class="btn" id="cascadeReset">Restart</button>
+            <span class="step-count" id="cascadeCount"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STORY ===================== -->
+  <section id="story" class="mode" role="tabpanel" aria-labelledby="tab-story" hidden>
+    <div class="section-head">
+      <h2>Story time</h2>
+      <p>The concept becomes a short story. Rename the characters if you like. Friends or roommates make it stick.</p>
+    </div>
+    <div class="card cast">
+      <div class="field"><label for="castPage">The page</label><input id="castPage" placeholder="Paige"></div>
+      <div class="field"><label for="castLink">The link</label><input id="castLink" placeholder="Linc"></div>
+      <div class="field"><label for="castCss">The stylesheet</label><input id="castCss" placeholder="Cass"></div>
+      <div class="field"><label for="castBrowser">The browser</label><input id="castBrowser" placeholder="Bea"></div>
+    </div>
+    <article class="card story" id="storyOut"></article>
+  </section>
+
+  <!-- ===================== PRACTICE ===================== -->
+  <section id="practice" class="mode" role="tabpanel" aria-labelledby="tab-practice" hidden>
+    <div class="section-head">
+      <h2>Practice</h2>
+      <p id="progressLine">Your progress is saved in this browser.</p>
+    </div>
+    <div class="subtabs" role="tablist" aria-label="Practice games">
+      <button role="tab" class="subtab" data-sub="practice-quiz">Quiz</button>
+      <button role="tab" class="subtab" data-sub="practice-debug">Broken-menu debugger</button>
+      <button role="tab" class="subtab" data-sub="practice-line">Find the missing link line</button>
+    </div>
+
+    <!-- Quiz -->
+    <div class="subpanel" id="practice-quiz" hidden>
+      <div class="card">
+        <div class="quiz-top">
+          <div class="field">
+            <label for="quizFilter">Questions on</label>
+            <select id="quizFilter"></select>
+          </div>
+          <button type="button" class="btn" id="quizRestart">New quiz</button>
+          <span class="quiz-score" id="quizScore"></span>
+        </div>
+        <div id="quizBody" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- Debugger -->
+    <div class="subpanel" id="practice-debug" hidden>
+      <div class="card">
+        <div class="level-head">
+          <div>
+            <h3 id="debugTitle"></h3>
+            <p id="debugBrief"></p>
+          </div>
+          <div class="level-pills" id="debugPills" aria-label="Levels"></div>
+        </div>
+        <div class="debug-grid">
+          <div>
+            <div class="file-label">Editing <code id="debugFile"></code></div>
+            <div class="editor">
+              <div class="gutter" id="debugGutter" aria-hidden="true"></div>
+              <textarea id="debugCode" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Menu code to fix"></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="debugHint">Hint</button>
+              <button type="button" class="btn" id="debugReset">Reset level</button>
+              <button type="button" class="btn" id="debugShow">Show the fix</button>
+            </div>
+            <p class="hint-text" id="debugHintText" aria-live="polite"></p>
+          </div>
+          <div>
+            <div class="file-label">Live preview: what a visitor gets</div>
+            <div class="menu-preview" id="debugPreview"></div>
+            <p class="click-note" id="debugClick" aria-live="polite">Tap a menu button to see where it goes.</p>
+            <div class="file-label">Bug report</div>
+            <ul class="issues" id="debugIssues" aria-live="polite"></ul>
+          </div>
+        </div>
+        <details class="fs-peek">
+          <summary>Peek at the site folder</summary>
+          <div class="tree-wrap static" id="debugTree"></div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Missing link line -->
+    <div class="subpanel" id="practice-line" hidden>
+      <div class="card">
+        <div class="level-head">
+          <div>
+            <h3 id="lineTitle"></h3>
+            <p id="lineBrief"></p>
+          </div>
+          <div class="level-pills" id="linePills" aria-label="Rounds"></div>
+        </div>
+        <div class="line-grid">
+          <div>
+            <div class="file-label">The site folder</div>
+            <div class="tree-wrap static" id="lineTree"></div>
+          </div>
+          <div>
+            <div class="file-label"><code id="lineFile"></code></div>
+<pre class="head-code" id="lineHead"></pre>
+            <form id="lineForm" class="line-form" autocomplete="off">
+              <label for="lineInput" class="sr-only">Type the missing line</label>
+              <input id="lineInput" spellcheck="false" autocapitalize="off" placeholder="Type the missing line here">
+              <button type="submit" class="btn primary">Check</button>
+            </form>
+            <p class="feedback" id="lineFeedback" aria-live="polite"></p>
+            <div class="btn-row">
+              <button type="button" class="btn" id="lineShow">Show me</button>
+              <button type="button" class="btn primary" id="lineNext" hidden>Next round ▶</button>
+            </div>
+          </div>
+          <div>
+            <div class="file-label">How the page looks</div>
+            <div class="mini-page solo" id="linePreview">
+              <div class="mini-nav"><span>Home</span><span>Adrian</span><span>Anselmo</span><span>Me</span></div>
+              <div class="mini-h1">Get to know Me</div>
+              <div class="mini-p">Same site, same brand, once it's linked.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot wrap">
+  Built by Louie Gatica &middot; BMIS 235 &middot; <a href="index.html">Back to Our Home</a>
+</footer>
+
+<script src="learn.js"></script>
+</body>
+</html>
