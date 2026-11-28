@@ -33,7 +33,7 @@ var CONCEPTS = {
       'Forgetting a closing tag, so the rest of the page turns into one heading or one link.',
       'Closing nested tags in the wrong order.',
       'Leaving out a quote around an attribute value, which swallows the rest of the line.',
-      'Misspelling a tag name (<pp>). The browser quietly ignores tags it doesn\'t know.'
+      'Misspelling a tag name (<pp>). The browser doesn\'t know what it means, so it gets no meaning and no default styling. There\'s no error message to warn you.'
     ],
     code: '<h1>Our Home</h1>\n<p>Three roommates, one apartment.\n   <a href="Me.html">Read about me</a>.</p>\n<img src="img/Me.png" alt="Me">',
     connects: 'Everything else in this module is built from tags: the <head> and <body> are tags, a link is the <a> tag, and the stylesheet is connected with the <link> tag.',
@@ -130,7 +130,7 @@ var CONCEPTS = {
       'A typo in the file name: style.css instead of styles.css.',
       'Leaving out rel="stylesheet".',
       'Using <a href> or <style src> instead of <link>.',
-      'A missing semicolon or closing } in the CSS, which breaks the rules after it.'
+      'A missing semicolon (which breaks the next declaration) or a missing closing } (which can break the rules after it).'
     ],
     code: '/* styles.css */\nbody    { background-color: #1e3a8a; color: #FFFFFF; }\nnav     { background-color: #3b82f6; }\nh1      { text-align: center; font-size: 40px; }\nnav img { height: 50px; }',
     connects: 'When two rules in the stylesheet disagree, the cascade decides which one wins.',
@@ -145,7 +145,7 @@ var CONCEPTS = {
       'Specificity first: a more specific selector beats a less specific one. An id (#top) beats a class (.title), which beats a tag (h1).',
       'Order breaks ties: if two rules are equally specific, the one that comes LATER wins. A <style> block placed after the <link> line beats the stylesheet for equal selectors.',
       'Inline styles (style="color: gold" on the tag itself) beat stylesheet rules. !important beats almost everything, so use it rarely.',
-      'Inheritance: some properties, like color and font-family, flow down from parent to child. Set them on body and every h1, p and a inside inherits them, unless a rule targets that element directly.',
+      'Inheritance: some properties, like color and font-family, flow down from parent to child. Set them on body and every h1 and p inside inherits them, unless a rule targets that element directly. (Links are the exception you\'ll notice: the browser gives <a> its own blue color, so body\'s color doesn\'t reach them.)',
       'Anything nobody sets falls back to the browser\'s default style.',
       'The contest happens per property: one rule can win the color while a different rule wins the font-size.'
     ],
@@ -536,8 +536,8 @@ function resolvePath(fs, from, raw) {
     return out('notfound', 'Backslashes (\\) are a Windows habit and break on the web. Try: ' + href.replace(/\\/g, '/'));
   }
   if (href.charAt(0) === '/') {
-    steps.push({ at: '', text: 'A leading `/` means "start at the very top of the web server", which is above your site folder.', bad: true });
-    return out('notfound', 'On GitHub Pages your site lives inside a folder named after the repo (…github.io/repo-name/). A leading / jumps above it, so this usually ends in a 404. Drop the leading /.');
+    steps.push({ at: '', text: 'A leading `/` means "start at the very top of the web address", not at this page\'s folder.', bad: true });
+    return out('notfound', 'Risky: on GitHub Pages your site lives one folder down (…github.io/repo-name/), so a leading / jumps above it and you get a 404. It only works when the site sits at the top of its own domain. Drop the leading / and the path works in both places.');
   }
   steps.push({ at: start, text: 'A relative path starts in the folder this page lives in: ' + folderLabel(start) + '.' });
   if (/^www\./i.test(href)) steps.push({ at: start, text: 'No `https://` in front, so "' + href.split('/')[0] + '" is treated as a FILE NAME here, not a website.', bad: true });
