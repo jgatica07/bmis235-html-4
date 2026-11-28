@@ -9,14 +9,15 @@ Instructions: https://gu-27.github.io/html-module/html-3.html
 
 ## What's in this folder
 
-- `index.html` — your home page (keep this name)
+- `index.html`: the HTML Study Lab (see below). It opens first when someone visits the site.
+- `home.html`: the roommates home page ("Our Home") from HTML-3
 - `page1.html`, `page2.html`, `page3.html` — rename these to your own page names
 - `styles.css` — your brand: one file that styles every page linked to it
 - `img/` — your menu images (replace these with the ones you make in Excel)
 
 ## HTML Study Lab (HTML-4)
 
-`learn.html` (with `learn.css` and `learn.js`) is a learning tool for the HTML-1 to HTML-3 concepts:
+`index.html` (with `learn.css` and `learn.js`) is a learning tool for the HTML-1 to HTML-3 concepts:
 tags, head vs body, links, paths, the stylesheet, and the cascade. Type a concept or pick one, then:
 
 - **Listen**: get two ready-to-paste blocks for a NotebookLM Audio Overview (source notes + host instructions).

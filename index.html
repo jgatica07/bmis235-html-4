@@ -1,366 +1,373 @@
 <!DOCTYPE html>
 <!--
   Author: Louie Gatica
-  GU username: jgatica
-  Course: BMIS 235 - HTML-3
+  Course: BMIS 235 - HTML-4
+  HTML Study Lab: a learning tool for the HTML-1 to HTML-3 concepts
+  (tags, head vs body, links, paths, the stylesheet, the cascade).
+  This page has its own stylesheet (learn.css) and script (learn.js).
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Louie Gatica">
-<title>Home</title>
-
-<!-- this one line connects the page to the stylesheet -->
-<link rel="stylesheet" href="styles.css">
+<title>HTML Study Lab</title>
+<link rel="stylesheet" href="learn.css">
 </head>
 <body>
 
-<!-- ===== MENU ============================================================
-     The menu is four links. Each link wraps an image instead of words.
-     Build it once on this page, check that every link works,
-     then copy the whole <nav> block and paste it over the menu on the
-     other three pages, so every page has the exact same menu.
-     ===================================================================== -->
-<nav>
-    <a href="index.html"><img src="img/Our Home.png" alt="Our Home"></a>
-    <a href="Adrian.html"><img src="img/Adrian.png" alt="Adrian"></a>
-    <a href="Anselmo.html"><img src="img/Anselmo.png" alt="Anselmo"></a>
-    <a href="Me.html"><img src="img/Me.png" alt="Me"></a>
-</nav>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="home.html">&larr; Meet the roommates</a>
+    <h1>HTML Study Lab</h1>
+    <p class="lede">Learn how web pages are built, one small idea at a time. No experience needed.</p>
 
-<h1>Our Home</h1>
-<p>Three roommates, one apartment on Sharp Avenue. Here's a page about each of us, our major, what we're known for in the crib, and an interesting fact about us. </p>
-<p>Click a name at the top of the page to get to know each of us. Want to contact us?<a href="mailto:jgatica@zagmail.gonzaga.edu">Email me</a> </p>
+    <div class="step">
+      <h2 class="step-title"><span class="num">1</span>Pick a topic</h2>
+      <div class="chips" id="conceptChips"></div>
+      <form class="concept-form" id="conceptForm" autocomplete="off">
+        <label for="conceptInput" class="sr-only">Or type a topic</label>
+        <input id="conceptInput" list="conceptList" placeholder="…or type one, like “relative paths”">
+        <button type="submit" class="btn">Go</button>
+        <datalist id="conceptList"></datalist>
+      </form>
+      <p class="concept-status" id="conceptStatus" aria-live="polite"></p>
+    </div>
 
-<!-- ===== SHOWCASE ======================================================
-     This box is empty on purpose. In Part 7 you paste an interactive
-     graphic BETWEEN the opening <div> and the closing </div> below.
-     ===================================================================== -->
-<div class="showcase">
-  
-<!-- HTML: Displays three bouncing roommate names and an interactive fun fact box. -->
-<div class="roommate-stage">
-  <div class="roommate-title">MEET THE ROOMMATES</div>
-  <div class="roommate-subtitle">
-    Click a bouncing name to discover a fun fact!
-  </div>
-
-  <div class="roommate-arena">
-    <button type="button" class="roommate-name" data-id="0">
-      ROOMMATE 1
-    </button>
-    <button type="button" class="roommate-name" data-id="1">
-      ROOMMATE 2
-    </button>
-    <button type="button" class="roommate-name" data-id="2">
-      ROOMMATE 3
-    </button>
-  </div>
-
-  <div class="roommate-fact" aria-live="polite">
-    <div class="fact-heading">THE ROOMMATE FILES</div>
-    <div class="fact-message">
-      Choose a name to reveal a fun fact!
+    <div class="step">
+      <h2 class="step-title"><span class="num">2</span>Choose how to learn</h2>
+      <nav class="modes" role="tablist" aria-label="Ways to learn">
+        <button role="tab" class="mode-tab" data-mode="listen" id="tab-listen" aria-controls="listen">
+          <span class="mode-icon" aria-hidden="true">🎧</span><span class="mode-name">Listen</span><span class="mode-desc">Make a short podcast</span>
+        </button>
+        <button role="tab" class="mode-tab" data-mode="see" id="tab-see" aria-controls="see">
+          <span class="mode-icon" aria-hidden="true">👀</span><span class="mode-name">See</span><span class="mode-desc">Watch it happen</span>
+        </button>
+        <button role="tab" class="mode-tab" data-mode="story" id="tab-story" aria-controls="story">
+          <span class="mode-icon" aria-hidden="true">📖</span><span class="mode-name">Story</span><span class="mode-desc">Read it as a story</span>
+        </button>
+        <button role="tab" class="mode-tab" data-mode="practice" id="tab-practice" aria-controls="practice">
+          <span class="mode-icon" aria-hidden="true">🛠️</span><span class="mode-name">Practice</span><span class="mode-desc">Try it yourself</span>
+        </button>
+      </nav>
     </div>
   </div>
-</div>
+</header>
 
-<!-- CSS: Uses the Biome font, red-and-white branding, and a mobile-friendly layout. -->
-<style>
-  .showcase .roommate-stage {
-    width: 100%;
-    max-width: 900px;
-    height: 440px;
-    margin: 0 auto;
-    padding: 18px;
-    box-sizing: border-box;
-    background: #9c1618;
-    color: #FFFFFF;
-    border-radius: 18px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    font-family: 'BiomeW04-SemiBoldWide', cursive;
-  }
+<main class="wrap">
 
-  .showcase .roommate-stage * {
-    box-sizing: border-box;
-  }
+  <!-- ===================== LISTEN ===================== -->
+  <section id="listen" class="mode" role="tabpanel" aria-labelledby="tab-listen">
+    <div class="section-head">
+      <h2>Listen to it</h2>
+      <p>Turn this topic into a podcast-style audio explainer with Google's free NotebookLM. It takes four steps.</p>
+    </div>
 
-  .showcase .roommate-title {
-    font-size: clamp(19px, 5vw, 30px);
-    font-weight: bold;
-    letter-spacing: 1px;
-    line-height: 1.3;
-  }
+    <ol class="step-cards">
+      <li class="card">
+        <span class="num">1</span>
+        <div>
+          <h3>Open NotebookLM</h3>
+          <p>Sign in with a Google account and click <strong>Create new notebook</strong>.</p>
+          <a class="btn" href="https://notebooklm.google.com" target="_blank" rel="noopener">Open NotebookLM ↗</a>
+        </div>
+      </li>
+      <li class="card">
+        <span class="num">2</span>
+        <div>
+          <h3>Add the study notes</h3>
+          <p>Click <strong>Add source</strong>, choose <strong>Copied text</strong>, and paste.</p>
+          <button type="button" class="btn primary" data-copy="listenNotes">Copy the study notes</button>
+        </div>
+      </li>
+      <li class="card">
+        <span class="num">3</span>
+        <div>
+          <h3>Tell the hosts what to cover</h3>
+          <p>Next to <strong>Audio Overview</strong>, click the pencil (<strong>Customize</strong>) and paste.</p>
+          <button type="button" class="btn primary" data-copy="listenPrompt">Copy the instructions</button>
+        </div>
+      </li>
+      <li class="card">
+        <span class="num">4</span>
+        <div>
+          <h3>Generate and listen</h3>
+          <p>Click <strong>Generate</strong>. It takes a few minutes, so try <strong>See</strong> or <strong>Practice</strong> while you wait.</p>
+        </div>
+      </li>
+    </ol>
 
-  .showcase .roommate-subtitle {
-    font-size: clamp(10px, 2.5vw, 13px);
-    margin-top: 8px;
-    opacity: 0.9;
-    line-height: 1.5;
-  }
+    <details class="card more">
+      <summary>Customize the episode <span class="opt-tag">optional</span></summary>
+      <div class="options">
+        <div class="field">
+          <label for="listenLevel">I am…</label>
+          <select id="listenLevel">
+            <option value="new" selected>Brand new to this</option>
+            <option value="some">Did the assignment, want it to click</option>
+            <option value="review">Reviewing before a quiz</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="listenAngle">Explain it through…</label>
+          <select id="listenAngle">
+            <option value="analogy" selected>Everyday examples</option>
+            <option value="mistakes">Common mistakes and fixes</option>
+            <option value="code">A line-by-line code walkthrough</option>
+          </select>
+        </div>
+        <label class="check"><input type="checkbox" id="listenQuiz" checked> End with 3 quick quiz questions</label>
+      </div>
+    </details>
 
-  .showcase .roommate-arena {
-    position: relative;
-    flex: 1;
-    min-height: 130px;
-    width: 100%;
-    margin: 15px 0;
-    border: 2px solid rgba(255, 255, 255, 0.5);
-    border-radius: 15px;
-    background: rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-  }
+    <details class="card more">
+      <summary>Show the text you're copying</summary>
+      <div class="prompt-grid">
+        <div>
+          <h3>Study notes</h3>
+          <textarea id="listenNotes" readonly rows="12" aria-label="Study notes for NotebookLM"></textarea>
+        </div>
+        <div>
+          <h3>Instructions for the hosts</h3>
+          <textarea id="listenPrompt" readonly rows="12" aria-label="Customize instructions for the Audio Overview"></textarea>
+        </div>
+      </div>
+      <p class="fineprint" id="listenTip"></p>
+    </details>
+  </section>
 
-  .showcase .roommate-name {
-    position: absolute;
-    top: 0;
-    left: 0;
-    max-width: 48%;
-    padding: 11px 13px;
-    border: 2px solid #FFFFFF;
-    border-radius: 30px;
-    background: #FFFFFF;
-    color: #9c1618;
-    font-family: 'BiomeW04-SemiBoldWide', cursive;
-    font-size: clamp(10px, 2.7vw, 15px);
-    font-weight: bold;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    cursor: pointer;
-    touch-action: manipulation;
-    user-select: none;
-    will-change: transform;
-    transition: background 0.2s, color 0.2s;
-  }
+  <!-- ===================== SEE ===================== -->
+  <section id="see" class="mode" role="tabpanel" aria-labelledby="tab-see" hidden>
+    <div class="section-head">
+      <h2>See it happen</h2>
+      <p>Three short animations of what the browser does with your code.</p>
+    </div>
+    <div class="subtabs" role="tablist" aria-label="Animations">
+      <button role="tab" class="subtab" data-sub="see-path">How a link finds a file</button>
+      <button role="tab" class="subtab" data-sub="see-sheet">One stylesheet, four pages</button>
+      <button role="tab" class="subtab" data-sub="see-cascade">Which CSS rule wins?</button>
+    </div>
 
-  .showcase .roommate-name:hover {
-    background: #9c1618;
-    color: #FFFFFF;
-  }
+    <!-- A link finds a file -->
+    <div class="subpanel" id="see-path" hidden>
+      <p class="goal">A link is a set of directions. Pick an example and watch the browser follow it, one step at a time.</p>
+      <div class="card">
+        <div class="chips small" id="pathPresets" aria-label="Examples"></div>
+        <details class="more inline">
+          <summary>Or write your own path</summary>
+          <div class="path-controls">
+            <div class="field">
+              <label for="pathFrom">Start on page</label>
+              <select id="pathFrom"></select>
+            </div>
+            <div class="field grow">
+              <label for="pathHref">Path to follow</label>
+              <input id="pathHref" value="img/Me.png" spellcheck="false" autocapitalize="off">
+            </div>
+            <button type="button" class="btn primary" id="pathGo">Follow it ▶</button>
+          </div>
+        </details>
+        <p class="code-line"><code id="pathCode"></code></p>
+      </div>
+      <div class="path-stage">
+        <div class="card tree-card">
+          <h3>The site folder</h3>
+          <div class="tree-wrap" id="pathTree"></div>
+        </div>
+        <div class="card">
+          <h3>What the browser does</h3>
+          <ol class="narration" id="pathSteps" aria-live="polite"></ol>
+          <div class="result" id="pathResult" hidden></div>
+        </div>
+      </div>
+    </div>
 
-  .showcase .roommate-name:focus-visible {
-    outline: 3px solid #FFFFFF;
-    outline-offset: 3px;
-  }
+    <!-- One stylesheet, four pages -->
+    <div class="subpanel" id="see-sheet" hidden>
+      <p class="goal">Four pages share one <code>styles.css</code>. Change a color below and watch every linked page update at once. Then untick a page to unlink it.</p>
+      <div class="sheet-stage" id="sheetStage">
+        <svg class="sheet-lines" id="sheetLines" aria-hidden="true"></svg>
+        <div class="css-card" id="cssCard">
+          <div class="file-tab">styles.css</div>
+<pre class="css-code"><span class="sel">body</span> {
+  background-color: <input type="color" id="sBg" value="#1e3a8a" aria-label="body background color">;
+  color: <input type="color" id="sInk" value="#ffffff" aria-label="body text color">;
+  font-family: <select id="sFont" aria-label="body font">
+    <option value="system-ui, sans-serif">system-ui</option>
+    <option value="Georgia, serif">Georgia</option>
+    <option value="'Trebuchet MS', sans-serif">'Trebuchet MS'</option>
+    <option value="'Courier New', monospace">'Courier New'</option>
+  </select>;
+}
+<span class="sel">nav</span> { background-color: <input type="color" id="sNav" value="#3b82f6" aria-label="nav background color">; }
+<span class="sel">h1</span>  { text-align: <select id="sAlign" aria-label="h1 alignment"><option>center</option><option>left</option><option>right</option></select>; }</pre>
+        </div>
+        <div class="minis" id="minis"></div>
+      </div>
+      <p class="sheet-count" id="sheetCount" aria-live="polite"></p>
+    </div>
 
-  .showcase .roommate-name.active {
-    background: #9c1618;
-    color: #FFFFFF;
-    box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
-  }
+    <!-- Cascade -->
+    <div class="subpanel" id="see-cascade" hidden>
+      <p class="goal">When two CSS rules disagree, the browser picks a winner. Add rules one at a time and watch the heading's color change.</p>
+      <div class="cascade-stage">
+        <div class="card">
+          <div class="cascade-page" id="cascadePage">
+            <div class="cp-h1" id="cpH1">Our Home</div>
+            <div class="cp-p" id="cpP">Three roommates, one apartment.</div>
+          </div>
+          <p class="narrate" id="cascadeSay" aria-live="polite"></p>
+          <div class="btn-row">
+            <button type="button" class="btn" id="cascadeBack">◀ Back</button>
+            <button type="button" class="btn primary" id="cascadeNext">Add next rule ▶</button>
+            <button type="button" class="btn ghost" id="cascadeReset">Start over</button>
+            <span class="step-count" id="cascadeCount"></span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Rules so far</h3>
+          <ol class="rules" id="cascadeRules"></ol>
+          <details class="more inline">
+            <summary>Show the HTML</summary>
+<pre class="html-snippet" id="cascadeHtml"></pre>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  .showcase .roommate-fact {
-    width: 100%;
-    min-height: 90px;
-    padding: 14px;
-    border-radius: 12px;
-    background: #FFFFFF;
-    color: #9c1618;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
+  <!-- ===================== STORY ===================== -->
+  <section id="story" class="mode" role="tabpanel" aria-labelledby="tab-story" hidden>
+    <div class="section-head">
+      <h2>Read it as a story</h2>
+      <p>The topic becomes a two-minute story. The characters are parts of a website.</p>
+    </div>
+    <details class="card more cast-box">
+      <summary>Rename the characters <span class="opt-tag">optional</span></summary>
+      <p class="fineprint">Use your friends' names. It makes the story easier to remember.</p>
+      <div class="cast">
+        <div class="field"><label for="castPage">The page</label><input id="castPage" placeholder="Paige"></div>
+        <div class="field"><label for="castLink">The link</label><input id="castLink" placeholder="Linc"></div>
+        <div class="field"><label for="castCss">The stylesheet</label><input id="castCss" placeholder="Cass"></div>
+        <div class="field"><label for="castBrowser">The browser</label><input id="castBrowser" placeholder="Bea"></div>
+      </div>
+    </details>
+    <article class="card story" id="storyOut"></article>
+  </section>
 
-  .showcase .fact-heading {
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
-  }
+  <!-- ===================== PRACTICE ===================== -->
+  <section id="practice" class="mode" role="tabpanel" aria-labelledby="tab-practice" hidden>
+    <div class="section-head">
+      <h2>Try it yourself</h2>
+      <p id="progressLine">Your progress is saved in this browser.</p>
+    </div>
+    <div class="subtabs" role="tablist" aria-label="Practice games">
+      <button role="tab" class="subtab" data-sub="practice-quiz">Quick quiz</button>
+      <button role="tab" class="subtab" data-sub="practice-debug">Fix the broken menu</button>
+      <button role="tab" class="subtab" data-sub="practice-line">Connect the stylesheet</button>
+    </div>
 
-  .showcase .fact-message {
-    font-size: clamp(12px, 3vw, 16px);
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-  }
-</style>
+    <!-- Quiz -->
+    <div class="subpanel" id="practice-quiz" hidden>
+      <div class="card quiz-card">
+        <div class="quiz-top">
+          <div class="field">
+            <label for="quizFilter">Questions about</label>
+            <select id="quizFilter"></select>
+          </div>
+          <span class="quiz-score" id="quizScore"></span>
+        </div>
+        <div id="quizBody" aria-live="polite"></div>
+      </div>
+    </div>
 
-<!-- JavaScript: Makes the names bounce around and displays a fun fact when clicked. -->
-<script>
-(function () {
-  const script = document.currentScript;
-  const showcase = script.closest('.showcase');
+    <!-- Debugger -->
+    <div class="subpanel" id="practice-debug" hidden>
+      <div class="card">
+        <div class="level-head">
+          <div>
+            <h3 id="debugTitle"></h3>
+            <p id="debugBrief"></p>
+          </div>
+          <div class="level-pills" id="debugPills" aria-label="Levels"></div>
+        </div>
+        <div class="debug-grid">
+          <div>
+            <div class="file-label">Edit the code in <code id="debugFile"></code></div>
+            <div class="editor">
+              <div class="gutter" id="debugGutter" aria-hidden="true"></div>
+              <textarea id="debugCode" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Menu code to fix"></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="debugHint">💡 Hint</button>
+              <button type="button" class="btn ghost" id="debugReset">Reset</button>
+              <button type="button" class="btn ghost" id="debugShow">Show the answer</button>
+            </div>
+            <p class="hint-text" id="debugHintText" aria-live="polite"></p>
+          </div>
+          <div>
+            <div class="file-label">What a visitor sees</div>
+            <div class="menu-preview" id="debugPreview"></div>
+            <p class="click-note" id="debugClick" aria-live="polite">Click a menu button to see where it goes.</p>
+            <div class="file-label">What's wrong</div>
+            <ul class="issues" id="debugIssues" aria-live="polite"></ul>
+          </div>
+        </div>
+        <details class="more inline fs-peek">
+          <summary>Look inside the site folder</summary>
+          <div class="tree-wrap static" id="debugTree"></div>
+        </details>
+      </div>
+    </div>
 
-  if (!showcase) return;
+    <!-- Missing link line -->
+    <div class="subpanel" id="practice-line" hidden>
+      <div class="card">
+        <div class="level-head">
+          <div>
+            <h3 id="lineTitle"></h3>
+            <p id="lineBrief"></p>
+          </div>
+          <div class="level-pills" id="linePills" aria-label="Rounds"></div>
+        </div>
+        <div class="line-grid">
+          <div>
+            <div class="file-label">The site folder</div>
+            <div class="tree-wrap static" id="lineTree"></div>
+          </div>
+          <div>
+            <div class="file-label">Inside <code id="lineFile"></code></div>
+<pre class="head-code" id="lineHead"></pre>
+            <form id="lineForm" class="line-form" autocomplete="off">
+              <label for="lineInput" class="sr-only">Type the missing line</label>
+              <input id="lineInput" spellcheck="false" autocapitalize="off" placeholder="Type the missing line here">
+              <button type="submit" class="btn primary">Check</button>
+            </form>
+            <p class="feedback" id="lineFeedback" aria-live="polite"></p>
+            <div class="btn-row">
+              <button type="button" class="btn ghost" id="lineShow">Show me</button>
+              <button type="button" class="btn primary" id="lineNext" hidden>Next round ▶</button>
+            </div>
+          </div>
+          <div>
+            <div class="file-label">How the page looks</div>
+            <div class="mini-page solo" id="linePreview">
+              <div class="mini-nav"><span>Home</span><span>Adrian</span><span>Anselmo</span><span>Me</span></div>
+              <div class="mini-h1">Get to know Me</div>
+              <div class="mini-p">Same site, same look, once it's linked.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  const arena = showcase.querySelector('.roommate-arena');
-  const buttons = Array.from(
-    showcase.querySelectorAll('.roommate-name')
-  );
-  const factHeading = showcase.querySelector('.fact-heading');
-  const factMessage = showcase.querySelector('.fact-message');
+</main>
 
-  const roommates = [
-    {
-      name: "Adrian",
-      fact: "I'm Louie's cousin but I'm chopped!"
-    },
-    {
-      name: "Anselmo",
-      fact: "I don't have a favorite food because I eat everything!"
-    },
-    {
-      name: "Louie",
-      fact: "I'm the unofficial janitor of the apartment!"
-    }
-  ];
+<footer class="foot wrap">
+  Built by Louie Gatica &middot; BMIS 235 &middot; <a href="home.html">Our Home</a>
+</footer>
 
-  const movers = [];
-  const startingX = [0.08, 0.55, 0.28];
-  const startingY = [0.15, 0.45, 0.78];
-
-  buttons.forEach(function (button, index) {
-    button.textContent = roommates[index].name;
-
-    const mover = {
-      element: button,
-      x: 0,
-      y: 0,
-      vx: [75, -95, 85][index],
-      vy: [65, 80, -70][index]
-    };
-
-    movers.push(mover);
-
-    button.addEventListener('click', function () {
-      buttons.forEach(function (otherButton) {
-        otherButton.classList.remove('active');
-      });
-
-      button.classList.add('active');
-
-      factHeading.textContent =
-        roommates[index].name.toUpperCase();
-
-      factMessage.textContent = roommates[index].fact;
-
-      if (factMessage.animate) {
-        factMessage.animate(
-          [
-            { opacity: 0, transform: 'scale(0.9)' },
-            { opacity: 1, transform: 'scale(1)' }
-          ],
-          {
-            duration: 300,
-            easing: 'ease-out'
-          }
-        );
-      }
-    });
-  });
-
-  function getBounds(mover) {
-    return {
-      maxX: Math.max(
-        0,
-        arena.clientWidth - mover.element.offsetWidth
-      ),
-      maxY: Math.max(
-        0,
-        arena.clientHeight - mover.element.offsetHeight
-      )
-    };
-  }
-
-  function draw(mover) {
-    mover.element.style.transform =
-      'translate3d(' +
-      mover.x + 'px, ' +
-      mover.y + 'px, 0)';
-  }
-
-  movers.forEach(function (mover, index) {
-    const bounds = getBounds(mover);
-
-    mover.x = bounds.maxX * startingX[index];
-    mover.y = bounds.maxY * startingY[index];
-
-    draw(mover);
-  });
-
-  let previousTime = null;
-
-  function moveNames(time) {
-    if (previousTime === null) {
-      previousTime = time;
-    }
-
-    const elapsed = Math.min(
-      (time - previousTime) / 1000,
-      0.05
-    );
-
-    previousTime = time;
-
-    movers.forEach(function (mover) {
-      const bounds = getBounds(mover);
-
-      mover.x += mover.vx * elapsed;
-      mover.y += mover.vy * elapsed;
-
-      if (mover.x <= 0) {
-        mover.x = 0;
-        mover.vx = Math.abs(mover.vx);
-      }
-
-      if (mover.x >= bounds.maxX) {
-        mover.x = bounds.maxX;
-        mover.vx = -Math.abs(mover.vx);
-      }
-
-      if (mover.y <= 0) {
-        mover.y = 0;
-        mover.vy = Math.abs(mover.vy);
-      }
-
-      if (mover.y >= bounds.maxY) {
-        mover.y = bounds.maxY;
-        mover.vy = -Math.abs(mover.vy);
-      }
-
-      draw(mover);
-    });
-
-    requestAnimationFrame(moveNames);
-  }
-
-  const reducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches;
-
-  if (!reducedMotion) {
-    requestAnimationFrame(moveNames);
-  }
-
-  window.addEventListener('resize', function () {
-    movers.forEach(function (mover) {
-      const bounds = getBounds(mover);
-
-      mover.x = Math.max(
-        0,
-        Math.min(mover.x, bounds.maxX)
-      );
-
-      mover.y = Math.max(
-        0,
-        Math.min(mover.y, bounds.maxY)
-      );
-
-      draw(mover);
-    });
-  });
-})();
-</script>
-</div>
-
-<!-- Footer: fill in your name -->
-<footer>Built by Louie Gatica &middot; BMIS 235 <a href="https://www.gonzaga.edu">Gonzaga</a></footer>
-
+<script src="learn.js"></script>
 </body>
 </html>
