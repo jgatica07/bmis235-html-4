@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Louie Gatica">
+<title>My Mastery · Macro Mastery</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<main class="wrap">
+  <h1 class="page-title">My mastery</h1>
+  <p class="lede">A concept’s mastery % is the share of its questions you got right on your latest try, so a miss counts against you until you get it right again. Everything here is saved in this browser only, so everyone who uses the site sees their own numbers.</p>
+
+  <section>
+    <h2 class="section-title">By chapter</h2>
+    <div class="ch-grid" id="chGrid"></div>
+  </section>
+
+  <section>
+    <h2 class="section-title">By concept (from the study guide)</h2>
+    <div class="card" style="overflow-x:auto">
+      <table class="concept-table" id="conceptTable"></table>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Active study time</h2>
+    <p class="muted small" style="margin-top:0">The timer only counts while this site is open in front of you and you’ve clicked, typed, scrolled or moved the mouse in the last 2 minutes. A new session starts after 20 minutes away.</p>
+    <div class="stats" id="stats"></div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 4px">Your last sessions (active minutes)</h3>
+      <div id="sessions"></div>
+    </div>
+  </section>
+
+  <div class="btn-row" style="margin-top:26px">
+    <button type="button" class="btn ghost" id="resetAll">Reset my progress</button>
+  </div>
+</main>
+
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = MM.$, esc = MM.esc;
+  MM.header('progress.html');
+
+  function render() {
+    $('#chGrid').innerHTML = CHAPTERS.map(function (ch) {
+      var s = MM.chapterStats(ch.id);
+      return '<div class="card ch-card"><h3>' + esc(ch.name) + '</h3>' +
+        '<div class="big pct ' + MM.pctClass(s.pct) + '">' + s.pct + '%</div>' + MM.bar(s.pct) +
+        '<p class="muted small" style="margin:8px 0 0">' + s.mastered + ' of ' + s.total + ' questions mastered · ' + s.tried + ' tried</p></div>';
+    }).join('');
+
+    var rows = '<thead><tr><th>Concept</th><th>Mastery</th><th class="bar-cell"><span class="sr-only">Bar</span></th><th>Study it</th></tr></thead><tbody>';
+    CHAPTERS.forEach(function (ch) {
+      rows += '<tr class="chap-row"><td colspan="4">' + esc(ch.name) + '</td></tr>';
+      CONCEPTS.filter(function (c) { return c.ch === ch.id; }).forEach(function (c) {
+        var s = MM.conceptStats(c.id);
+        rows += '<tr><td>' + esc(c.name) + '<br><span class="muted small">' + esc(c.pages) + ' · ' + s.mastered + '/' + s.total + ' mastered</span></td>' +
+          '<td><span class="pct ' + MM.pctClass(s.pct) + '">' + s.pct + '%</span></td>' +
+          '<td class="bar-cell">' + MM.bar(s.pct) + '</td>' +
+          '<td class="links"><a href="quiz.html?c=' + c.id + '">Practice</a>' + (c.see ? '<a href="diagrams.html#' + c.see + '">Diagram</a>' : '') + '</td></tr>';
+      });
+    });
+    $('#conceptTable').innerHTML = rows + '</tbody>';
+
+    var sessions = MM.state.sessions.filter(function (s) { return s.active >= 30; });
+    var now = MM.sessionNow();
+    var longest = sessions.reduce(function (m, s) { return Math.max(m, s.active); }, 0);
+    var last7 = sessions.slice(-7);
+    var avg = last7.length ? last7.reduce(function (a, s) { return a + s.active; }, 0) / last7.length : 0;
+    $('#stats').innerHTML =
+      '<div class="card stat"><div class="muted small">This session</div><div class="big">' + MM.fmtMin(now ? now.active : 0) + '</div></div>' +
+      '<div class="card stat"><div class="muted small">Today</div><div class="big">' + MM.fmtMin(MM.activeToday()) + '</div></div>' +
+      '<div class="card stat"><div class="muted small">Longest session</div><div class="big">' + MM.fmtMin(longest) + '</div></div>' +
+      '<div class="card stat"><div class="muted small">Average (last 7)</div><div class="big">' + MM.fmtMin(avg) + '</div></div>';
+
+    var shown = sessions.slice(-10);
+    if (!shown.length) {
+      $('#sessions').innerHTML = '<p class="muted small">No sessions yet. Your first one appears after a minute or so of studying.</p>';
+    } else {
+      var max = Math.max.apply(null, shown.map(function (s) { return s.active; }).concat([60]));
+      $('#sessions').innerHTML = '<div class="sessions-chart">' + shown.map(function (s) {
+        var m = Math.round(s.active / 60);
+        return '<div class="col" title="' + m + ' active minutes, ' + (s.answered || 0) + ' questions answered"><span class="v">' + m + '</span><div class="b" style="height:' + Math.max(2, s.active / max * 100) + '%"></div></div>';
+      }).join('') + '</div><div class="sessions-x">' + shown.map(function (s) {
+        var d = new Date(s.start);
+        return '<span>' + (d.getMonth() + 1) + '/' + d.getDate() + '</span>';
+      }).join('') + '</div>';
+    }
+  }
+
+  $('#resetAll').addEventListener('click', function () {
+    if (confirm('Erase all your answers and study sessions in this browser? This cannot be undone.')) { MM.reset(); render(); }
+  });
+  MM.onChange(render);
+  render();
+  setInterval(render, 15000);
+})();
+</script>
+</body>
+</html>
