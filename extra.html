@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Louie Gatica">
+<title>Extra Practice · Macro Mastery</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-bank="extra">
+<header id="site-header"></header>
+
+<main class="wrap">
+  <h1 class="page-title">Extra Practice</h1>
+  <p class="lede">New problems beyond the practice exam: variations on its questions (new numbers, the opposite shock) and study-guide topics it skips. Each question says which practice exam question or textbook pages it’s based on. Your extra practice score is tracked separately from your main mastery %.</p>
+
+  <!-- pick a round -->
+  <div id="setup">
+    <div id="resumeBox"></div>
+    <div class="mode-row">
+      <button type="button" class="card mode-btn" data-mode="weak"><strong>🎯 Weakest first</strong><span>10 questions, starting with what you haven't mastered yet</span></button>
+      <button type="button" class="card mode-btn" data-mode="mix"><strong>🔀 Mix it up</strong><span>10 random extra problems from all three chapters</span></button>
+    </div>
+    <h2 class="section-title">Or one chapter</h2>
+    <div class="mode-row">
+      <button type="button" class="card mode-btn" data-mode="ch11"><strong>📈 Chapter 11</strong><span>Economic growth: 10 problems</span></button>
+      <button type="button" class="card mode-btn" data-mode="ch13"><strong>📊 Chapter 13</strong><span>The AD-AS model: 10 problems</span></button>
+      <button type="button" class="card mode-btn" data-mode="ch14"><strong>🏛️ Chapter 14</strong><span>Recessions, classical vs Keynesian: 10 problems</span></button>
+    </div>
+    <h2 class="section-title">Or pick one concept</h2>
+    <div class="concept-pick" id="conceptPick"></div>
+  </div>
+
+  <!-- a round -->
+  <div id="round" hidden>
+    <div class="round-top">
+      <span id="roundCount" class="muted"></span>
+      <span class="grow" id="roundBar"></span>
+      <span class="streak" id="streak"></span>
+      <button type="button" class="btn" id="exitRound" title="Saves your place. Resume later from this page.">💾 Save &amp; exit</button>
+      <button type="button" class="btn ghost" id="endRound" title="Stop now and see your results.">End round</button>
+    </div>
+    <div class="card round-card" id="qCard"></div>
+    <div class="btn-row"><button type="button" class="btn primary" id="nextQ" hidden>Next question ▶</button></div>
+  </div>
+
+  <!-- results -->
+  <div id="results" hidden></div>
+</main>
+
+<script src="data.js"></script>
+<script src="extra-data.js"></script>
+<script src="core.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

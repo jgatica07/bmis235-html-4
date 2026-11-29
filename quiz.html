@@ -7,7 +7,7 @@
 <title>Practice Quiz · Macro Mastery</title>
 <link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body data-bank="main">
 <header id="site-header"></header>
 
 <main class="wrap">
@@ -32,7 +32,8 @@
       <span id="roundCount" class="muted"></span>
       <span class="grow" id="roundBar"></span>
       <span class="streak" id="streak"></span>
-      <button type="button" class="btn ghost" id="endRound">End round</button>
+      <button type="button" class="btn" id="exitRound" title="Saves your place. Resume later from this page.">💾 Save &amp; exit</button>
+      <button type="button" class="btn ghost" id="endRound" title="Stop now and see your results.">End round</button>
     </div>
     <div class="card round-card" id="qCard"></div>
     <div class="btn-row"><button type="button" class="btn primary" id="nextQ" hidden>Next question ▶</button></div>
@@ -43,6 +44,7 @@
 </main>
 
 <script src="data.js"></script>
+<script src="extra-data.js"></script>
 <script src="core.js"></script>
 <script src="quiz.js"></script>
 </body>

@@ -306,3 +306,13 @@ main.home { padding-top: 48px; }
 
 /* leave room for the sticky header (and back bar) when jumping to a graph */
 #scenGraph, #scenChecks, #tab-growth .card { scroll-margin-top: 140px; }
+
+/* ---------- 4 tool cards; saved note on the quiz menu ---------- */
+.tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .tools { grid-template-columns: minmax(0, 1fr); } }
+.saved-note { width: 100%; margin: 0; color: var(--good); font-weight: 700; font-size: 14px; }
+.round-top .btn { padding: 7px 12px; font-size: 14px; }
+
+/* on phones the header wraps to several lines, so let it scroll away instead of staying pinned */
+@media (max-width: 520px) { #site-header { position: static; } }

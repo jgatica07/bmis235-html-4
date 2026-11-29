@@ -29,7 +29,8 @@ var MM = (function () {
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var byId = {};
-  QUESTIONS.forEach(function (q) { byId[q.id] = q; });
+  var EXTRAS = typeof EXTRA_QUESTIONS !== 'undefined' ? EXTRA_QUESTIONS : [];
+  QUESTIONS.concat(EXTRAS).forEach(function (q) { byId[q.id] = q; });
   var conceptById = {};
   CONCEPTS.forEach(function (c) { conceptById[c.id] = c; });
 
@@ -107,7 +108,8 @@ var MM = (function () {
     return { total: questions.length, tried: tried, mastered: mastered,
       pct: questions.length ? Math.round(mastered / questions.length * 100) : 0 };
   }
-  function conceptStats(cid) { return statsFor(QUESTIONS.filter(function (q) { return q.concept === cid; })); }
+  /* bank defaults to the main questions; pass EXTRA_QUESTIONS for Extra Practice */
+  function conceptStats(cid, bank) { return statsFor((bank || QUESTIONS).filter(function (q) { return q.concept === cid; })); }
   function chapterStats(ch) {
     return statsFor(QUESTIONS.filter(function (q) { return conceptById[q.concept].ch === ch; }));
   }
@@ -118,7 +120,7 @@ var MM = (function () {
       .sort(function (a, b) { return a.s.pct - b.s.pct || a.s.tried - b.s.tried; });
     return list[0] && list[0].c;
   }
-  function reset() { state.answers = {}; state.sessions = []; save(); clearRound(); emit(); renderTimer(); }
+  function reset() { state.answers = {}; state.sessions = []; save(); clearRound('quiz'); clearRound('extra'); emit(); renderTimer(); }
 
   function pctClass(p) { return p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo'; }
   function bar(p) { return '<span class="bar ' + pctClass(p) + '"><span style="width:' + p + '%"></span></span>'; }
@@ -146,6 +148,12 @@ var MM = (function () {
     opts = opts || {};
     var c = conceptById[q.concept];
     var see = q.see || c.see;
+    /* practice exam questions keep the exam's order; every other question
+       is shuffled each time, so the right answer isn't always in the same spot */
+    var order = q.o ? q.o.map(function (_, i) { return i; }) : [];
+    if (q.o && !/^q\d+$/.test(q.id)) {
+      for (var k = order.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = order[k]; order[k] = order[j]; order[j] = t; }
+    }
     var html = '<div class="q-meta"><span class="tag">' + esc(c.name) + '</span><span class="src">' + esc(q.src) + '</span></div>' +
       (q.figure === 'fig19' ? figure19() : '') +
       '<p class="q-text">' + esc(q.q) + '</p>';
@@ -154,8 +162,8 @@ var MM = (function () {
         '<input id="num-' + q.id + '" inputmode="decimal" autocomplete="off" placeholder="Your answer">' +
         '<span class="unit">' + esc(q.unit || '') + '</span><button class="btn primary" type="submit">Check</button></form>';
     } else {
-      html += '<div class="opts">' + q.o.map(function (o, i) {
-        return '<button type="button" class="opt" data-i="' + i + '"><span class="letter">' + 'abcde'[i] + '</span><span>' + esc(o) + '</span></button>';
+      html += '<div class="opts">' + order.map(function (i, pos) {
+        return '<button type="button" class="opt" data-i="' + i + '"><span class="letter">' + 'abcde'[pos] + '</span><span>' + esc(q.o[i]) + '</span></button>';
       }).join('') + '</div>';
     }
     html += '<div class="feedback" aria-live="polite"></div>';
@@ -179,7 +187,7 @@ var MM = (function () {
         if (choice !== q.a) { var b = $('.opt[data-i="' + choice + '"]', el); if (b) b.classList.add('wrong'); }
         correct = choice === q.a;
       }
-      var right = q.type === 'num' ? q.a + (q.unit ? ' ' + q.unit : '') : 'abcde'[q.a] + '. ' + q.o[q.a];
+      var right = q.type === 'num' ? q.a + (q.unit ? ' ' + q.unit : '') : 'abcde'[order.indexOf(q.a)] + '. ' + q.o[q.a];
       $('.feedback', el).innerHTML = '<div class="explain ' + (correct ? 'ok' : 'no') + '"><strong>' + (correct ? 'Correct.' : 'Not quite.') + '</strong> ' +
         (correct ? '' : 'Answer: <b>' + esc(right) + '</b>. ') + esc(q.why) +
         (see && !opts.hideSee ? ' <a class="see-link" href="diagrams.html' + (opts.seeFrom ? '?from=' + opts.seeFrom : '') + '#' + see + '">See it on a diagram →</a>' : '') + '</div>';
@@ -208,19 +216,20 @@ var MM = (function () {
   }
 
   /* ---------- the quiz round in progress (survives leaving the page) ---------- */
-  var ROUND_KEY = 'macroMastery.round';
-  function getRound() {
+  /* kind: 'quiz' (Practice quiz) or 'extra' (Extra Practice); each keeps its own round */
+  function roundKey(kind) { return kind === 'extra' ? 'macroMastery.round.extra' : 'macroMastery.round'; }
+  function getRound(kind) {
     try {
-      var r = JSON.parse(localStorage.getItem(ROUND_KEY));
+      var r = JSON.parse(localStorage.getItem(roundKey(kind)));
       return r && r.ids && r.i < r.ids.length ? r : null;
     } catch (e) { return null; }
   }
-  function setRound(r) { try { localStorage.setItem(ROUND_KEY, JSON.stringify(r)); } catch (e) { /* not saved */ } }
-  function clearRound() { try { localStorage.removeItem(ROUND_KEY); } catch (e) { /* nothing to clear */ } }
+  function setRound(r, kind) { try { localStorage.setItem(roundKey(kind), JSON.stringify(r)); } catch (e) { /* not saved */ } }
+  function clearRound(kind) { try { localStorage.removeItem(roundKey(kind)); } catch (e) { /* nothing to clear */ } }
 
   /* ---------- shared header ---------- */
   function header(active) {
-    var links = [['index.html', 'Home'], ['diagrams.html', 'Diagrams'], ['quiz.html', 'Practice quiz'], ['progress.html', 'My mastery']];
+    var links = [['index.html', 'Home'], ['diagrams.html', 'Diagrams'], ['quiz.html', 'Practice quiz'], ['progress.html', 'My mastery'], ['extra.html', 'Extra Practice']];
     var el = $('#site-header');
     if (!el) return;
     el.innerHTML = '<div class="wrap head-row"><a class="brand" href="index.html">📈 Macro Mastery</a>' +
