@@ -31,6 +31,7 @@ var MM = (function () {
   var byId = {};
   var EXTRAS = typeof EXTRA_QUESTIONS !== 'undefined' ? EXTRA_QUESTIONS : [];
   QUESTIONS.concat(EXTRAS).forEach(function (q) { byId[q.id] = q; });
+  if (typeof DIAGRAM_LINKS !== 'undefined') Object.keys(DIAGRAM_LINKS).forEach(function (id) { if (byId[id]) byId[id].see = DIAGRAM_LINKS[id]; });
   var conceptById = {};
   CONCEPTS.forEach(function (c) { conceptById[c.id] = c; });
 
@@ -147,7 +148,9 @@ var MM = (function () {
   function renderQuestion(el, q, opts) {
     opts = opts || {};
     var c = conceptById[q.concept];
-    var see = q.see || c.see;
+    /* see: a story id, a growth card, 'free', or 'ask=<shock>:<up|down>' for a what-if;
+       see: false means no diagram fits this question (the explanation still shows) */
+    var see = q.see === false ? null : (q.see || c.see);
     /* practice exam questions keep the exam's order; every other question
        is shuffled each time, so the right answer isn't always in the same spot */
     var order = q.o ? q.o.map(function (_, i) { return i; }) : [];
