@@ -1,25 +1,30 @@
-# HTML-4: HTML Study Lab
+# HTML-4: Macro Mastery
 
 **By:** Louie Gatica (jgatica)
 
 **Live site:** https://bmis235-html-4.louiegatica07.workers.dev/
 
-## My path
+Path 2. Study tools for my Macroeconomics Exam 3 (chapters 11, 13 and 14). My problem statement is at the top of the home page, and "Did it work?" is at the bottom.
 
-Path 2 · Full build. I picked it because, honestly, I didn't have a great time coding by hand. It was tedious, so I wanted to see what I could build with AI instead.
+## Tools
 
-## By hand vs by AI
+- **Diagrams** (`diagrams.html`): AD-AS scenarios that move one step at a time with an explanation at each step. They include the Great Depression, the Great Recession, the Coronavirus recession and classical vs Keynesian. There is also a free-play graph and chapter 11 growth visuals (rule of 70, the growth calculation from the answer key, income and quality of life). Each one ends with check questions.
+- **Practice quiz** (`quiz.html`): the 33 multiple-choice questions from my Exam 3 practice exam, plus short-answer questions turned into quiz questions. Rounds are 10 questions and can start with my weakest concepts.
+- **My mastery** (`progress.html`): a mastery % for every concept and chapter in the study guide, and an active-study timer that measures how long each session I actually stay engaged.
 
-**I made:** My HTML-3 roommates site (`home.html`, `Adrian.html`, `Anselmo.html`, `Me.html`). I chose Path 2 and decided what the tool should include: every tool listed in the assignment (Listen, See, Story, Practice). I asked for the changes from my classmate's feedback, and I connected the GitHub repo to Cloudflare and set up the https://bmis235-html-4.louiegatica07.workers.dev/ site myself.
+## Sources and accuracy
 
-**AI made:** Claude Code built the learning tool: all of its code (`index.html`, `learn.css`, `learn.js`), the lessons, stories and quiz questions, the redesign after my classmate's feedback, and the pull requests on GitHub. It also tested the tool in an automated browser and reviewed the lesson text for accuracy.
+- Concepts and page numbers come from my Exam 3 study guide.
+- Practice exam questions and answers come from the practice exam's answer key.
+  - Q18 has two correct answers on the original (a and c), so option (c) was changed to 7%.
+- Questions marked "Extra" cover study-guide topics the practice exam skips. Each lists the textbook pages to check it against.
 
-**I checked it by:** Clicking every button on the live site to make sure everything works.
+## Files
 
-## My learning tool
+- `index.html`, `diagrams.html`, `quiz.html`, `progress.html`: the pages
+- `data.js`: all study content (concepts, questions, scenarios)
+- `core.js`: saving progress, mastery %, the study timer, the question card
+- `quiz.js`, `diagrams.js`: page logic
+- `site.css`: styles
 
-**Concept it teaches:** The main concepts from HTML-1 to HTML-3: tags, head vs body, links, file paths, the stylesheet, and the cascade.
-
-**Built for how I learn because:** It's built for every type of learning: Listen (a NotebookLM audio explainer), See (animations), Story (a short story with characters), and Practice. I personally like the quiz-yourself method best, so Practice has a quiz, a "fix the broken menu" debugger, and a game where you type the missing stylesheet link line.
-
-**Tested by:** AJ **What I changed:** AJ said the site was cluttered, so I changed the layout to make it simpler and easier to navigate, and I changed the colors to white and blue to make it more pleasing to look at.
+Progress is saved in each visitor's own browser (localStorage).
