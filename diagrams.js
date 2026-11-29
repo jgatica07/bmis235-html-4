@@ -289,10 +289,12 @@
 
   /* =================== back to the quiz =================== */
   (function () {
-    var r = MM.getRound();
-    if (!r || new URLSearchParams(location.search).get('from') !== 'quiz') return;
+    var from = new URLSearchParams(location.search).get('from');
+    if (from !== 'quiz' && from !== 'extra') return;
+    var r = MM.getRound(from);
+    if (!r) return;
     var bar = $('#backBar');
-    bar.innerHTML = '<div class="wrap"><a class="btn primary" href="quiz.html?resume=1">← Back to your quiz</a><span class="muted small">' +
+    bar.innerHTML = '<div class="wrap"><a class="btn primary" href="' + (from === 'extra' ? 'extra.html' : 'quiz.html') + '?resume=1">← Back to your ' + (from === 'extra' ? 'extra practice' : 'quiz') + '</a><span class="muted small">' +
       esc(r.label) + ' · question ' + (r.i + 1) + ' of ' + r.ids.length + '. Your progress is saved.</span></div>';
     bar.hidden = false;
   })();

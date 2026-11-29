@@ -12,7 +12,7 @@
 
 <main class="wrap">
   <h1 class="page-title">My mastery</h1>
-  <p class="lede">A concept’s mastery % is the share of its questions you got right on your latest try, so a miss counts against you until you get it right again. Everything here is saved in this browser only, so everyone who uses the site sees their own numbers.</p>
+  <p class="lede">A concept’s mastery % is the share of its practice exam and diagram questions you got right on your latest try, so a miss counts against you until you get it right again. Extra Practice is scored the same way in its own column. Everything here is saved in this browser only, so everyone who uses the site sees their own numbers.</p>
 
   <section>
     <h2 class="section-title">By chapter</h2>
@@ -42,6 +42,7 @@
 </main>
 
 <script src="data.js"></script>
+<script src="extra-data.js"></script>
 <script src="core.js"></script>
 <script>
 (function () {
@@ -57,15 +58,16 @@
         '<p class="muted small" style="margin:8px 0 0">' + s.mastered + ' of ' + s.total + ' questions mastered · ' + s.tried + ' tried</p></div>';
     }).join('');
 
-    var rows = '<thead><tr><th>Concept</th><th>Mastery</th><th class="bar-cell"><span class="sr-only">Bar</span></th><th>Study it</th></tr></thead><tbody>';
+    var rows = '<thead><tr><th>Concept</th><th>Mastery</th><th class="bar-cell"><span class="sr-only">Bar</span></th><th>Extra Practice</th><th>Study it</th></tr></thead><tbody>';
     CHAPTERS.forEach(function (ch) {
-      rows += '<tr class="chap-row"><td colspan="4">' + esc(ch.name) + '</td></tr>';
+      rows += '<tr class="chap-row"><td colspan="5">' + esc(ch.name) + '</td></tr>';
       CONCEPTS.filter(function (c) { return c.ch === ch.id; }).forEach(function (c) {
-        var s = MM.conceptStats(c.id);
+        var s = MM.conceptStats(c.id), x = MM.conceptStats(c.id, EXTRA_QUESTIONS);
         rows += '<tr><td>' + esc(c.name) + '<br><span class="muted small">' + esc(c.pages) + ' · ' + s.mastered + '/' + s.total + ' mastered</span></td>' +
           '<td><span class="pct ' + MM.pctClass(s.pct) + '">' + s.pct + '%</span></td>' +
           '<td class="bar-cell">' + MM.bar(s.pct) + '</td>' +
-          '<td class="links"><a href="quiz.html?c=' + c.id + '">Practice</a>' + (c.see ? '<a href="diagrams.html#' + c.see + '">Diagram</a>' : '') + '</td></tr>';
+          '<td><span class="pct ' + MM.pctClass(x.pct) + '">' + x.pct + '%</span><br><span class="muted small">' + x.mastered + '/' + x.total + '</span></td>' +
+          '<td class="links"><a href="quiz.html?c=' + c.id + '">Practice</a><a href="extra.html?c=' + c.id + '">Extra</a>' + (c.see ? '<a href="diagrams.html#' + c.see + '">Diagram</a>' : '') + '</td></tr>';
       });
     });
     $('#conceptTable').innerHTML = rows + '</tbody>';
