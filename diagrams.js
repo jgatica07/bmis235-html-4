@@ -203,7 +203,7 @@
     var k = dir > 0 ? 0 : 1;
     var eff = dir * sh.sign;              /* +1: the curve moves right, -1: left */
     var say = sh.say[k], why = sh.why[k];
-    var q = '<span class="muted">You asked: “' + esc(question) + '”</span><br>';
+    var q = question ? '<span class="muted">You asked: “' + esc(question) + '”</span><br>' : '';
     var steps;
     if (sh.curve === 'PRICE') {
       steps = [
@@ -245,7 +245,7 @@
       ];
     }
     var moved = sh.curve === 'PRICE' ? 'no curve shifts' : (sh.curve === 'LRAS' ? 'LRAS and SRAS' : sh.curve) + ' shift' + (sh.curve === 'LRAS' ? ' ' : 's ') + (eff > 0 ? 'right' : 'left');
-    return { id: 'custom', title: 'Your scenario', sub: say + ' → ' + moved, steps: steps, checks: sh.checks || [], moved: moved, say: say };
+    return { id: 'custom', title: question ? 'Your scenario' : 'This question on a diagram', sub: say + ' → ' + moved, steps: steps, checks: sh.checks || [], moved: moved, say: say };
   }
 
   function ask(text) {
@@ -423,6 +423,14 @@
       return;
     }
     showTab('adas');
+    /* links like #ask=dollar:up open the what-if for that exact change (used by quiz questions) */
+    var m = h.match(/^ask=([a-z]+):(up|down)$/);
+    var shock = m && SHOCKS.filter(function (s) { return s.id === m[1]; })[0];
+    if (shock) {
+      openScenObj(buildScenario(shock, shock.fixed ? shock.dir : (m[2] === 'up' ? 1 : -1), ''), false);
+      setTimeout(function () { $('#scenGraph').scrollIntoView({ block: 'start' }); }, 50);
+      return;
+    }
     var known = SCENARIOS.some(function (s) { return s.id === h; });
     openScen(known ? h : 'ad-left', false);
     /* a link to one scenario (for example from the quiz) jumps straight to its graph */

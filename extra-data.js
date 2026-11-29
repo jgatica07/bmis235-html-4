@@ -385,3 +385,50 @@ var EXTRA_QUESTIONS = [
     a: 0,
     why: 'Every other pair is reversed. Classical: flexible prices, long run, saving, no intervention. Keynesian: sticky prices, short run, spending, intervention.' }
 ];
+
+/* ---------------------------------------------------------------------
+   DIAGRAM LINKS: which diagram each question's "See it on a diagram" opens,
+   when it should be something other than its concept's default story.
+   'ask=<shock>:<up|down>' opens the what-if for that exact change
+   (shocks are in data.js). false = no diagram fits; the explanation still shows.
+   --------------------------------------------------------------------- */
+var DIAGRAM_LINKS = {
+  /* practice quiz */
+  q7: 'ask=foreign:down',      /* Europe sinks into recession */
+  q14: 'ask=dollar:down',      /* the dollar loses value */
+  q32: 'ask=wealth:down',      /* stock prices fall */
+  q20: 'ask=price:up',         /* why AD slopes down: price changes move you along AD */
+  q4: 'ask=labor:up',          /* immigration shifts LRAS right */
+  q21: 'free',                 /* the axes of the AD-AS graph */
+  'x-sr': 'ad-left',           /* short run vs long run: that story shows both */
+  'x-lras': false,             /* why LRAS is vertical */
+  q16: false,                  /* menu costs */
+  q27: false,                  /* the Industrial Revolution */
+  /* extra practice */
+  'e-hist1': false,
+  'e-cyc1': 'ad-right',        /* an expansion */
+  'e-cyc2': 'ad-right',        /* output to the right of LRAS */
+  'e-cyc3': 'free',            /* the axes */
+  'e-ad1': 'ask=confidence:up',
+  'e-ad2': 'ask=price:down',
+  'e-ad3': 'ask=dollar:up',
+  'e-ad4': 'ask=price:up',
+  'e-ad5': 'ask=foreign:up',
+  'e-ad6': 'ask=money:down',
+  'e-ad7': 'ask=itc:down',
+  'e-lras2': 'ask=price:up',
+  'e-lras3': 'ask=labor:up',
+  'e-lras4': false,
+  'e-sras1': 'ask=inputs:down',
+  'e-sras2': false,            /* menu costs */
+  'e-sras3': false,            /* three different situations at once */
+  'e-sras4': 'expect',
+  'e-eq1': 'ask=confidence:down',
+  'e-eq2': 'ask=gov:up',
+  'e-eq3': 'ask=gov:up',
+  'e-eq4': 'ask=inputs:up',    /* oil prices spike */
+  'e-eq5': 'ask=inputs:up',
+  'e-eq6': 'ask=inputs:up',    /* SRAS decrease: output down, prices up */
+  'e-eq7': 'ask=money:up',     /* money supply rises: C → B → A in figure 33-4 */
+  'e-eq8': 'ask=money:up'
+};
