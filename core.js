@@ -118,7 +118,7 @@ var MM = (function () {
       .sort(function (a, b) { return a.s.pct - b.s.pct || a.s.tried - b.s.tried; });
     return list[0] && list[0].c;
   }
-  function reset() { state.answers = {}; state.sessions = []; save(); emit(); renderTimer(); }
+  function reset() { state.answers = {}; state.sessions = []; save(); clearRound(); emit(); renderTimer(); }
 
   function pctClass(p) { return p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo'; }
   function bar(p) { return '<span class="bar ' + pctClass(p) + '"><span style="width:' + p + '%"></span></span>'; }
@@ -162,40 +162,61 @@ var MM = (function () {
     el.innerHTML = html;
 
     var answered = false;
-    function finish(correct, chosenText) {
-      if (answered) return;
-      answered = true;
-      record(q.id, correct);
+    /* show the answered state: used right after answering, and when a quiz
+       is resumed (opts.restore = { choice }) so nothing is recorded twice */
+    function lock(choice) {
+      var correct;
+      if (q.type === 'num') {
+        $('input', el).value = choice;
+        $('input', el).disabled = true;
+        $('button', el).disabled = true;
+        correct = Math.abs(choice - q.a) < 0.051;
+      } else {
+        $$('.opt', el).forEach(function (x) {
+          x.disabled = true;
+          if (+x.getAttribute('data-i') === q.a) x.classList.add('right');
+        });
+        if (choice !== q.a) { var b = $('.opt[data-i="' + choice + '"]', el); if (b) b.classList.add('wrong'); }
+        correct = choice === q.a;
+      }
       var right = q.type === 'num' ? q.a + (q.unit ? ' ' + q.unit : '') : 'abcde'[q.a] + '. ' + q.o[q.a];
       $('.feedback', el).innerHTML = '<div class="explain ' + (correct ? 'ok' : 'no') + '"><strong>' + (correct ? 'Correct.' : 'Not quite.') + '</strong> ' +
         (correct ? '' : 'Answer: <b>' + esc(right) + '</b>. ') + esc(q.why) +
-        (see && !opts.hideSee ? ' <a class="see-link" href="diagrams.html#' + see + '">See it on a diagram →</a>' : '') + '</div>';
-      if (opts.onDone) opts.onDone(correct);
+        (see && !opts.hideSee ? ' <a class="see-link" href="diagrams.html' + (opts.seeFrom ? '?from=' + opts.seeFrom : '') + '#' + see + '">See it on a diagram →</a>' : '') + '</div>';
+      return correct;
     }
+    function finish(choice) {
+      if (answered) return;
+      answered = true;
+      var correct = lock(choice);
+      record(q.id, correct);
+      if (opts.onDone) opts.onDone(correct, choice);
+    }
+    if (opts.restore) { answered = true; lock(opts.restore.choice); return; }
     if (q.type === 'num') {
       $('form', el).addEventListener('submit', function (e) {
         e.preventDefault();
         var v = parseFloat($('input', el).value.replace(/[^0-9.\-]/g, ''));
         if (isNaN(v)) { $('input', el).focus(); return; }
-        $('input', el).disabled = true;
-        $('button', el).disabled = true;
-        finish(Math.abs(v - q.a) < 0.051, v);
+        finish(v);
       });
     } else {
       $$('.opt', el).forEach(function (b) {
-        b.addEventListener('click', function () {
-          if (answered) return;
-          var i = +b.getAttribute('data-i');
-          $$('.opt', el).forEach(function (x) {
-            x.disabled = true;
-            if (+x.getAttribute('data-i') === q.a) x.classList.add('right');
-          });
-          if (i !== q.a) b.classList.add('wrong');
-          finish(i === q.a);
-        });
+        b.addEventListener('click', function () { finish(+b.getAttribute('data-i')); });
       });
     }
   }
+
+  /* ---------- the quiz round in progress (survives leaving the page) ---------- */
+  var ROUND_KEY = 'macroMastery.round';
+  function getRound() {
+    try {
+      var r = JSON.parse(localStorage.getItem(ROUND_KEY));
+      return r && r.ids && r.i < r.ids.length ? r : null;
+    } catch (e) { return null; }
+  }
+  function setRound(r) { try { localStorage.setItem(ROUND_KEY, JSON.stringify(r)); } catch (e) { /* not saved */ } }
+  function clearRound() { try { localStorage.removeItem(ROUND_KEY); } catch (e) { /* nothing to clear */ } }
 
   /* ---------- shared header ---------- */
   function header(active) {
@@ -216,6 +237,7 @@ var MM = (function () {
     conceptStats: conceptStats, chapterStats: chapterStats, overall: overall, weakestConcept: weakestConcept,
     statsFor: statsFor, reset: reset, bar: bar, pctClass: pctClass,
     fmtMin: fmtMin, sessionNow: sessionNow, activeToday: activeToday,
-    renderQuestion: renderQuestion, header: header, figure19: figure19
+    renderQuestion: renderQuestion, header: header, figure19: figure19,
+    getRound: getRound, setRound: setRound, clearRound: clearRound
   };
 })();

@@ -275,3 +275,34 @@ details.shifters ul { margin: 6px 0 10px; padding-left: 20px; font-size: 14.5px;
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- home: bigger, roomier section headings ---------- */
+main.home { padding-top: 48px; }
+.home-section + .home-section { margin-top: 48px; }
+.home-title { font-size: clamp(26px, 4.5vw, 34px); font-weight: 800; letter-spacing: -.015em; margin: 0 0 16px; color: var(--ink); }
+.home-title::after { content: ""; display: block; width: 56px; height: 4px; border-radius: 999px; background: var(--accent); margin-top: 10px; }
+.problem { padding: 28px 30px; }
+.problem dt { font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin-top: 20px; }
+.problem dd { font-size: 17.5px; line-height: 1.7; margin-top: 4px; }
+@media (max-width: 520px) { main.home { padding-top: 30px; } .problem { padding: 20px; } .problem dd { font-size: 16.5px; } }
+
+/* ---------- quiz: resume card ---------- */
+.resume { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; margin-bottom: 18px; border-color: var(--accent); background: var(--accent-soft); }
+
+/* ---------- diagrams: back to quiz bar + ask a what-if ---------- */
+.back-bar { position: sticky; top: 57px; z-index: 9; background: var(--accent-soft); border-bottom: 1px solid var(--line); }
+.back-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-top: 8px; padding-bottom: 8px; }
+.ask { margin-bottom: 4px; }
+.ask h2 { margin: 0 0 4px; font-size: 21px; }
+.ask-form { display: flex; gap: 8px; margin-top: 12px; }
+.ask-form input { flex: 1; min-width: 0; font-size: 16px; }
+.ask-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip { font: inherit; font-size: 13.5px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.ask-ok, .ask-no { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; font-size: 15px; }
+.ask-ok { background: var(--accent-soft); }
+.ask-no { background: var(--mid-soft); }
+@media (max-width: 520px) { .ask-form { flex-direction: column; } .back-bar { top: 0; position: relative; } }
+
+/* leave room for the sticky header (and back bar) when jumping to a graph */
+#scenGraph, #scenChecks, #tab-growth .card { scroll-margin-top: 140px; }
