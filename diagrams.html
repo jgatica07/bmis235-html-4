@@ -10,6 +10,7 @@
 <body>
 <header id="site-header"></header>
 
+<div class="back-bar" id="backBar" hidden></div>
 <main class="wrap">
   <h1 class="page-title">Diagrams</h1>
   <p class="lede">Watch each idea happen on the graph, one step at a time, then check yourself. Check questions count toward your mastery %.</p>
@@ -22,6 +23,18 @@
 
   <!-- ===== AD-AS scenarios ===== -->
   <div id="tab-adas" role="tabpanel">
+    <div class="card ask">
+      <h2>Ask a “what if”</h2>
+      <p class="muted small">Type a change in the economy and watch which curve moves, then what happens in the short run and the long run.</p>
+      <form id="askForm" class="ask-form" autocomplete="off">
+        <label for="askInput" class="sr-only">Your scenario</label>
+        <input id="askInput" placeholder="What would happen if the U.S. dollar appreciated?">
+        <button type="submit" class="btn primary">Show me ▶</button>
+      </form>
+      <div class="ask-chips" id="askChips" aria-label="Examples"></div>
+      <div id="askMsg" aria-live="polite"></div>
+    </div>
+    <h2 class="section-title" style="margin-top:22px">Or pick a story</h2>
     <div class="scen-list" id="scenList"></div>
     <div class="player">
       <div class="card graph">

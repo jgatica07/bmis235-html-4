@@ -131,10 +131,13 @@
     $('#scenList').innerHTML = html;
   }
   function openScen(id, scroll) {
-    scen = SCENARIOS.filter(function (s) { return s.id === id; })[0] || SCENARIOS[0];
+    openScenObj(SCENARIOS.filter(function (s) { return s.id === id; })[0] || SCENARIOS[0], scroll);
+  }
+  function openScenObj(obj, scroll) {
+    scen = obj;
     stepI = 0;
     $('#scenTitle').textContent = scen.title;
-    $('#scenSub').textContent = scen.sub + ' · ' + (scen.ch === 'ch13' ? 'Chapter 13' : 'Chapter 14');
+    $('#scenSub').textContent = scen.sub + (scen.ch ? ' · ' + (scen.ch === 'ch13' ? 'Chapter 13' : 'Chapter 14') : '');
     scenGraph.setBase(scen.steps[0]);
     scenGraph.go(scen.steps[0], true);
     $('#scenChecks').hidden = true;
@@ -150,8 +153,9 @@
     readouts($('#scenReadouts'), st);
     $('#stepBack').disabled = stepI === 0;
     var last = stepI === scen.steps.length - 1;
-    $('#stepNext').textContent = last ? 'Check yourself ▼' : 'Next step ▶';
-    if (last && $('#scenChecks').hidden) {
+    $('#stepNext').textContent = last ? (scen.checks.length ? 'Check yourself ▼' : 'Done') : 'Next step ▶';
+    $('#stepNext').disabled = last && !scen.checks.length;
+    if (last && $('#scenChecks').hidden && scen.checks.length) {
       renderChecks($('#scenChecks'), scen.checks, 'Check yourself: ' + scen.title);
       $('#scenChecks').hidden = false;
     }
@@ -169,6 +173,129 @@
     openScen(b.getAttribute('data-id'), true);
   });
   MM.onChange(renderScenList);
+
+  /* =================== Ask a "what if" =================== */
+  /* Matches the question against SHOCKS (data.js), works out the direction,
+     then builds a step-by-step scenario for the player. */
+  var ASK_EXAMPLES = [
+    'What if the U.S. dollar appreciates?', 'What if Europe falls into a recession?', 'What if the government cuts taxes?',
+    'What if oil prices rise?', 'What if the Fed raises interest rates?', 'What if the stock market crashes?',
+    'What if technology improves?', 'What if a war destroys factories?', 'What if people expect prices to rise?'
+  ];
+  var pending = null;
+
+  function findShock(text) {
+    for (var i = 0; i < SHOCKS.length; i++) if (SHOCKS[i].match.test(text)) return SHOCKS[i];
+    return null;
+  }
+  function findDir(sh, text) {
+    if (sh.fixed) return sh.dir;
+    var su = sh.up && sh.up.test(text), sd = sh.down && sh.down.test(text);
+    if (su && !sd) return 1;
+    if (sd && !su) return -1;
+    var gu = UP_WORDS.test(text), gd = DOWN_WORDS.test(text);
+    if (gu && !gd) return 1;
+    if (gd && !gu) return -1;
+    return sh.dir || null;
+  }
+
+  function buildScenario(sh, dir, question) {
+    var k = dir > 0 ? 0 : 1;
+    var eff = dir * sh.sign;              /* +1: the curve moves right, -1: left */
+    var say = sh.say[k], why = sh.why[k];
+    var q = '<span class="muted">You asked: “' + esc(question) + '”</span><br>';
+    var steps;
+    if (sh.curve === 'PRICE') {
+      steps = [
+        { s: 0, t: 0, l: 0, text: q + 'Start in long-run equilibrium.' },
+        { s: 0, t: 0, l: 0, text: '<b>No curve shifts.</b> The price level is on the vertical axis, so a change in it is a <b>movement along</b> AD and SRAS, not a shift (Q26, Q32). AD slopes down because of the wealth, interest-rate and exchange-rate effects (Q20). To see a shift, ask about what made prices change, like higher oil prices or more government spending.' }
+      ];
+    } else if (sh.curve === 'AD') {
+      steps = [
+        { s: 0, t: 0, l: 0, text: q + 'Start in long-run equilibrium: output is at full employment.' },
+        { s: 2 * eff, t: 0, l: 0, text: '<b>' + esc(say) + '.</b> ' + why },
+        { s: 2 * eff, t: 0, l: 0, text: '<b>Short run:</b> ' + (eff > 0
+          ? 'moving up SRAS, real GDP and the price level both rise. Output is above full employment, so unemployment falls below its natural rate (an expansion).'
+          : 'sliding down SRAS, real GDP and the price level both fall. Output is below full employment, so unemployment rises (a recession).') },
+        { s: 2 * eff, t: -2 * eff, l: 0, text: '<b>Long run:</b> ' + (eff > 0
+          ? 'workers are scarce, so wages and input prices rise and SRAS shifts left.'
+          : 'unemployment pushes wages and input prices down, so SRAS shifts right.') +
+          ' Output returns to the LRAS level, and the price level ends up ' + (eff > 0 ? 'higher' : 'lower') + ' than at the start.' }
+      ];
+    } else if (sh.curve === 'SRAS') {
+      steps = [
+        { s: 0, t: 0, l: 0, text: q + 'Start in long-run equilibrium: output is at full employment.' },
+        { s: 0, t: 2 * eff, l: 0, text: '<b>' + esc(say) + '.</b> ' + why },
+        { s: 0, t: 2 * eff, l: 0, text: '<b>Short run:</b> ' + (eff < 0
+          ? 'output falls and the price level rises at the same time. Unemployment rises.'
+          : 'output rises and the price level falls. Unemployment falls below its natural rate (like Q23).') },
+        { s: 0, t: 0, l: 0, text: '<b>Long run:</b> ' + (sh.expect
+          ? 'your answer key (Q36): SRAS shifts back, and output and prices end up unchanged.'
+          : (eff < 0
+            ? 'if the shock is temporary, unemployment makes labor cheaper, SRAS shifts back right, and output and prices return to where they started (Q12).'
+            : 'if the shock is temporary, the shortage of workers pushes wages up, SRAS shifts back left, and output and prices return to where they started.')) }
+      ];
+    } else {
+      steps = [
+        { s: 0, t: 0, l: 0, text: q + 'Start in long-run equilibrium: output is at full employment.' },
+        { s: 0, t: 3 * eff, l: 1.5 * eff, text: '<b>' + esc(say) + '.</b> ' + why },
+        { s: 0, t: 3 * eff, l: 1.5 * eff, text: '<b>Result:</b> ' + (eff > 0
+          ? 'output rises and the price level falls. Full-employment output itself is higher now, so this lasts: nothing shifts back.'
+          : 'output falls and the price level rises. Full-employment output itself is lower now, so nothing shifts back.') }
+      ];
+    }
+    var moved = sh.curve === 'PRICE' ? 'no curve shifts' : (sh.curve === 'LRAS' ? 'LRAS and SRAS' : sh.curve) + ' shift' + (sh.curve === 'LRAS' ? ' ' : 's ') + (eff > 0 ? 'right' : 'left');
+    return { id: 'custom', title: 'Your scenario', sub: say + ' → ' + moved, steps: steps, checks: sh.checks || [], moved: moved, say: say };
+  }
+
+  function ask(text) {
+    text = (text || '').trim();
+    var msg = $('#askMsg');
+    pending = null;
+    if (!text) { msg.innerHTML = ''; return; }
+    var lower = text.toLowerCase();
+    var sh = findShock(lower);
+    if (!sh) {
+      msg.innerHTML = '<p class="ask-no">I don’t recognize that change yet, so I won’t guess. Try naming something that moves a curve: the dollar, taxes, government spending, the money supply or interest rates, stock or home prices, trading partners, oil prices or wages, regulations, workers, technology, or a war or disaster.</p>';
+      return;
+    }
+    var dir = findDir(sh, lower);
+    if (!dir) {
+      pending = { sh: sh, text: text };
+      msg.innerHTML = '<p class="ask-ok">Does it go up or down?</p><div class="btn-row" style="margin-top:6px">' +
+        '<button type="button" class="btn" data-dir="1">' + esc(sh.say[0]) + '</button>' +
+        '<button type="button" class="btn" data-dir="-1">' + esc(sh.say[1]) + '</button></div>';
+      return;
+    }
+    show(sh, dir, text);
+  }
+  function show(sh, dir, text) {
+    var sc = buildScenario(sh, dir, text);
+    $('#askMsg').innerHTML = '<p class="ask-ok">Understood as: <b>' + esc(sc.say) + '</b> → ' + esc(sc.moved) + '. Not what you meant? Try rewording it.</p>';
+    openScenObj(sc, true);
+  }
+  $('#askForm').addEventListener('submit', function (e) { e.preventDefault(); ask($('#askInput').value); });
+  $('#askMsg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-dir]');
+    if (b && pending) show(pending.sh, +b.getAttribute('data-dir'), pending.text);
+  });
+  $('#askChips').innerHTML = ASK_EXAMPLES.map(function (x) { return '<button type="button" class="chip">' + esc(x) + '</button>'; }).join('');
+  $('#askChips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    $('#askInput').value = b.textContent;
+    ask(b.textContent);
+  });
+
+  /* =================== back to the quiz =================== */
+  (function () {
+    var r = MM.getRound();
+    if (!r || new URLSearchParams(location.search).get('from') !== 'quiz') return;
+    var bar = $('#backBar');
+    bar.innerHTML = '<div class="wrap"><a class="btn primary" href="quiz.html?resume=1">← Back to your quiz</a><span class="muted small">' +
+      esc(r.label) + ' · question ' + (r.i + 1) + ' of ' + r.ids.length + '. Your progress is saved.</span></div>';
+    bar.hidden = false;
+  })();
 
   /* =================== free play =================== */
   var freeGraph = makeGraph($('#freeGraph'), 'b');
@@ -294,7 +421,10 @@
       return;
     }
     showTab('adas');
-    openScen(SCENARIOS.some(function (s) { return s.id === h; }) ? h : 'ad-left', false);
+    var known = SCENARIOS.some(function (s) { return s.id === h; });
+    openScen(known ? h : 'ad-left', false);
+    /* a link to one scenario (for example from the quiz) jumps straight to its graph */
+    if (known) setTimeout(function () { $('#scenGraph').scrollIntoView({ block: 'start' }); }, 50);
   }
   window.addEventListener('hashchange', route);
   route();
